@@ -161,8 +161,16 @@ a secret key só existe no `.env` da **API** — jamais no app. Caminho completo
       — ⚠️ **as 10 classes e os 5 enums existem, com todos os atributos do diagrama, mas
       3 das 16 associações não foram implementadas** (ver [defeito aberto](#defeito-aberto--3-associações-faltando-no-domínio))
 - [x] `./mvnw clean verify` passa na `main` — verificado em 29/11/2026: BUILD SUCCESS, 38 testes
-- [ ] Login funciona de ponta a ponta: credencial válida abre a tela do perfil certo
-      — não verificado: exige rodar o app num dispositivo contra o Supabase real
+- [x] Login funciona de ponta a ponta: credencial válida abre a tela do perfil certo
+      — verificado em 29/11/2026 com a API e o app rodando contra o Supabase real:
+      `administrador@teste.com` entrou e abriu a **tela do Administrador**, com os 2 itens que o
+      diagrama de atividades especifica (Usuários e perfis · Relatórios). A cadeia inteira foi
+      exercitada: `GET http://localhost:8080/api/usuarios` respondeu **200** com um JWT válido, e
+      a lista exibida bate linha a linha com o conteúdo real da tabela `usuario`.
+      Credencial inválida foi testada antes, contra o mesmo Supabase: mensagem genérica
+      *"E-mail ou senha inválidos."*, sem revelar se o e-mail existe.
+      **Só o perfil ADMINISTRADOR foi exercitado na interface** — Atendente e Cliente seguem
+      cobertos apenas por teste de widget
 - [x] Credencial inválida recebe mensagem genérica; requisição sem token recebe 401; perfil errado recebe 403
       — 18 testes em `UsuarioControllerSegurancaTest` (401 sem token, token inválido, expirado,
       assinatura inválida; 403 para inativo, sem linha e não-administrador) + `login_screen_test`
