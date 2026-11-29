@@ -2,8 +2,13 @@
 
 > **Escopo:** as 10 classes de domínio (TT01, TT02) e a autenticação com perfis (US01, US02). · 10 pontos
 > **Quadro:** [ToolRent — Backlog](https://trello.com/b/m3gakhP8/toolrent-backlog)
-> **Situação:** em andamento desde 13/11/2026. Infraestrutura pronta: projeto Supabase criado e
-> schema aplicado (ver [infraestrutura](#infraestrutura-já-pronta)).
+> **Situação:** os **quatro pacotes foram mergeados** em 15–16/11/2026 — TT01 (PR
+> [#41](https://github.com/kassiods/ToolRent/pull/41), Nailan) · TT02 (PR
+> [#42](https://github.com/kassiods/ToolRent/pull/42), Lincoln) · US01 (PR
+> [#43](https://github.com/kassiods/ToolRent/pull/43), Victor) · US02 (PR
+> [#44](https://github.com/kassiods/ToolRent/pull/44), Victor). Build e testes verdes na `main`
+> em 29/11/2026: `./mvnw clean verify` com 38 testes e `flutter test` com 38.
+> **A Sprint 4 já está aberta** — ver [plano](sprint-4.md).
 
 ---
 
@@ -157,7 +162,10 @@ a secret key só existe no `.env` da **API** — jamais no app. Caminho completo
 - [ ] Login funciona de ponta a ponta: credencial válida abre a tela do perfil certo
 - [ ] Credencial inválida recebe mensagem genérica; requisição sem token recebe 401; perfil errado recebe 403
 - [ ] O seletor de perfil provisório foi removido
-- [ ] Políticas de RLS por perfil escritas e aplicadas (migration própria)
+- [x] Políticas de RLS da tabela `usuario` escritas e aplicadas (`0003`, verificada no banco em 16/11/2026)
+      — as **demais tabelas** saíram do DoD desta sprint em 29/11/2026: cada política passou a
+      entrar no pacote da história que cria a tabela, começando em
+      [Sprint 4 § RLS](sprint-4.md#onde-as-políticas-de-rls-entram)
 - [ ] Nenhuma senha no código, no banco da aplicação ou em log (RN10)
 - [ ] `flutter analyze` sem avisos e `flutter test` verde na `main`
 - [ ] [Matriz de rastreabilidade](../agil/rastreabilidade.md) atualizada com PRs e status

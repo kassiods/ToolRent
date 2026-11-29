@@ -37,12 +37,12 @@ apagado; ver [ADR 0009](../decisoes/0009-trello-no-lugar-do-github-projects.md).
 
 | US | Caso de uso | Regras | Sprint | Issue | Branch | PR | Diagrama | Status |
 |---|---|---|---|---|---|---|---|---|
-| US01 | UC01 | RN09, RN10 | 3 | [#1](https://github.com/kassiods/ToolRent/issues/1) | `feat/US01-autenticar-usuario` | [#43](https://github.com/kassiods/ToolRent/pull/43) | Casos de uso, Classes, Sequência | 🔍 |
-| US02 | UC02 | RN09, RN10, RN11 | 3 | [#2](https://github.com/kassiods/ToolRent/issues/2) | `feat/US02-gerenciar-usuarios` | [#44](https://github.com/kassiods/ToolRent/pull/44) | Casos de uso, Classes, Sequência | 🔍 |
+| US01 | UC01 | RN09, RN10 | 3 | [#1](https://github.com/kassiods/ToolRent/issues/1) | `feat/US01-autenticar-usuario` | [#43](https://github.com/kassiods/ToolRent/pull/43) | Casos de uso, Classes, Sequência | ✅ |
+| US02 | UC02 | RN09, RN10, RN11 | 3 | [#2](https://github.com/kassiods/ToolRent/issues/2) | `feat/US02-gerenciar-usuarios` | [#44](https://github.com/kassiods/ToolRent/pull/44) | Casos de uso, Classes, Sequência | ✅ |
 | US03 | UC03 | RN09, RN11 | 4 | [#3](https://github.com/kassiods/ToolRent/issues/3) | `feat/US03-gerenciar-clientes` | — | Casos de uso, Classes | ⬜ |
 | US04 | UC04 | RN04, RN09, RN11, RN12 | 4 | [#4](https://github.com/kassiods/ToolRent/issues/4) | `feat/US04-gerenciar-ferramentas` | — | Casos de uso, Classes | ⬜ |
-| US05 | UC05 | RN01, RN02, RN03 | 4 | [#5](https://github.com/kassiods/ToolRent/issues/5) | `feat/US05-consultar-disponibilidade` | — | Casos de uso, Sequência | ⬜ |
-| US06 | UC06 | RN09 | 4 | [#6](https://github.com/kassiods/ToolRent/issues/6) | `feat/US06-consultar-catalogo` | — | Casos de uso | ⬜ |
+| US05 | UC05 | RN01, RN02, RN03, RN09 | 4 | [#5](https://github.com/kassiods/ToolRent/issues/5) | `feat/US05-consultar-disponibilidade` | — | Casos de uso, Classes, [Sequência UC05](../diagramas/sprint-4/sequencia-uc05.md) | ⬜ |
+| US06 | UC06 | RN09 | 5 | [#6](https://github.com/kassiods/ToolRent/issues/6) | `feat/US06-consultar-catalogo` | — | Casos de uso | ⬜ |
 | US07 | UC07 | RN01, RN02, RN03, RN08 | 5 | [#7](https://github.com/kassiods/ToolRent/issues/7) | `feat/US07-solicitar-reserva` | — | Casos de uso, Estados | ⬜ |
 | US08 | UC08 | RN02, RN03, RN08, RN09 | 5 | [#8](https://github.com/kassiods/ToolRent/issues/8) | `feat/US08-analisar-reserva` | — | Casos de uso, Estados | ⬜ |
 | US09 | UC09 | RN01–04, RN08, RN11, RN12 | 5 | [#9](https://github.com/kassiods/ToolRent/issues/9) | `feat/US09-formalizar-locacao` | — | Casos de uso, Estados, Sequência | ⬜ |
@@ -68,8 +68,8 @@ rastreabilidade — a diferença é que a origem é um **diagrama**, não uma US
 | TT05 | Diagrama de **pacotes** + casca compartilhada + tela do Administrador | [`pacotes.md`](../diagramas/sprint-2/pacotes.md) | 2 | [#26](https://github.com/kassiods/ToolRent/issues/26) | `feat/TT05-pacotes-e-tela-administrador` | [#31](https://github.com/kassiods/ToolRent/pull/31) · [#32](https://github.com/kassiods/ToolRent/pull/32) | Nailan | ✅ |
 | TT06 | Diagrama de **atividades** + tela do Atendente, 10 itens | [`atividades-tela-inicial.md`](../diagramas/sprint-2/atividades-tela-inicial.md) | 2 | [#27](https://github.com/kassiods/ToolRent/issues/27) | `feat/TT06-atividades-e-tela-atendente` | [#33](https://github.com/kassiods/ToolRent/pull/33) | Lincoln | ✅ |
 | TT07 | Diagrama de **sequência** + tela do Cliente + teste de referência | [`sequencia-abrir-tela-inicial.md`](../diagramas/sprint-2/sequencia-abrir-tela-inicial.md) | 2 | [#28](https://github.com/kassiods/ToolRent/issues/28) | `feat/TT07-sequencia-e-tela-cliente` | [#34](https://github.com/kassiods/ToolRent/pull/34) | Victor | ✅ |
-| TT01 | Classes de cadastros, catálogo e manutenção | [`classes.md`](../diagramas/sprint-2/classes.md) | 3 | [#21](https://github.com/kassiods/ToolRent/issues/21) | `feat/TT01-dominio-cadastros-e-catalogo` | — | Nailan | ⬜ |
-| TT02 | Classes de locação ponta a ponta | [`classes.md`](../diagramas/sprint-2/classes.md) · [`estados-reserva.md`](../diagramas/sprint-2/estados-reserva.md) · [`estados-locacao.md`](../diagramas/sprint-2/estados-locacao.md) | 3 | [#22](https://github.com/kassiods/ToolRent/issues/22) | `feat/TT02-dominio-locacao` | — | Lincoln | ⬜ |
+| TT01 | Classes de cadastros, catálogo e manutenção | [`classes.md`](../diagramas/sprint-2/classes.md) | 3 | [#21](https://github.com/kassiods/ToolRent/issues/21) | `feat/TT01-dominio-cadastros-e-catalogo` | [#41](https://github.com/kassiods/ToolRent/pull/41) | Nailan | ✅ |
+| TT02 | Classes de locação ponta a ponta | [`classes.md`](../diagramas/sprint-2/classes.md) · [`estados-reserva.md`](../diagramas/sprint-2/estados-reserva.md) · [`estados-locacao.md`](../diagramas/sprint-2/estados-locacao.md) | 3 | [#22](https://github.com/kassiods/ToolRent/issues/22) | `feat/TT02-dominio-locacao` | [#42](https://github.com/kassiods/ToolRent/pull/42) | Lincoln | ✅ |
 
 > **TT03 e TT04 não aparecem porque foram fechadas** na redivisão de 07/11/2026, e os IDs não são
 > reaproveitados. TT01 e TT02 continuam existindo: só mudaram de sprint quando a Sprint 2 passou a
@@ -92,7 +92,7 @@ Plano completo da Sprint 2, com os critérios de pronto de cada pacote e a ordem
 | [`estados-reserva.md`](../diagramas/sprint-2/estados-reserva.md) | US07, US08 |
 | [`estados-locacao.md`](../diagramas/sprint-2/estados-locacao.md) | US09, US10, US11 |
 | [`sprint-3/sequencia-uc01.md`](../diagramas/sprint-3/sequencia-uc01.md) | US01, US02 — login e o contrato 401/403 de todo endpoint protegido |
-| `sprint-4/sequencia-uc05.md` ⬜ | US05 |
+| [`sprint-4/sequencia-uc05.md`](../diagramas/sprint-4/sequencia-uc05.md) | US05 — e o contrato de disponibilidade que UC07 e UC09 incluem |
 | `sprint-5/sequencia-uc09.md` ⬜ | US09 |
 
 **Uma história só entra em implementação depois que o diagrama que a especifica está mergeado**

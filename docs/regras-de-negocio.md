@@ -61,8 +61,10 @@ A: |-----------|
 B:    |----|             → CONFLITA (contido)
 ```
 
-> **Pendência:** uma reserva no estado `SOLICITADA` bloqueia a disponibilidade, ou apenas após virar `APROVADA`?
-> **Recomendação da equipe técnica:** bloquear somente a partir de `APROVADA`. Bloquear já na solicitação permite que qualquer cliente trave o catálogo sem compromisso.
+> ✅ **Resolvida em 07/11/2026.** A pergunta era se uma reserva `SOLICITADA` bloquearia a
+> disponibilidade. A recomendação da equipe técnica — bloquear somente a partir de `APROVADA`,
+> porque bloquear já na solicitação permitiria a qualquer cliente travar o catálogo sem
+> compromisso — foi aceita e virou [ADR 0006](decisoes/0006-reserva-bloqueia-apenas-apos-aprovacao.md).
 
 **Onde se aplica:** UC05, UC07, UC08, UC09
 **Verificação:** testes para sobreposição no início, no fim, contida, idêntica e sem sobreposição.

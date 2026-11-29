@@ -183,20 +183,24 @@ Quando pedirem apenas análise, **não altere arquivos**.
 
 | Item | Situação |
 |---|---|
-| Sprint | **3 — domínio e autenticação, em andamento** (TT01 Nailan · TT02 Lincoln · US01 Nailan · US02 Victor) · [plano](docs/sprints/sprint-3.md) — a Sprint 2 foi entregue em 13/11/2026 ([plano](docs/sprints/sprint-2.md)) |
+| Sprint | **4 — cadastros e catálogo, aberta em 29/11/2026** · 16 pontos (US03 Lincoln · US04 Nailan · US05 Victor) · [plano](docs/sprints/sprint-4.md). A **Sprint 3** teve os 4 pacotes mergeados em 15–16/11/2026 (TT01 Nailan #41 · TT02 Lincoln #42 · US01 e US02 Victor #43 e #44) · [plano](docs/sprints/sprint-3.md); a Sprint 2 foi entregue em 13/11/2026 ([plano](docs/sprints/sprint-2.md)) |
 | Documentação | ✅ completa para a entrega atual |
 | App Flutter | 🟡 login (e-mail/senha via Supabase Auth) + 3 telas iniciais (Admin, Atendente, Cliente); o perfil decide qual tela abre |
-| API Java | 🟡 esqueleto; só o endpoint de verificação · build verificado |
-| Banco | 🟢 projeto Supabase **ToolRent** ativo (`xosbuvwwuobmroqfylwu`); migrations `0001` (schema) e `0002` (RLS ligado, sem políticas) aplicadas em 13/11/2026; políticas por perfil pendentes — Sprint 3 |
+| API Java | 🟡 10 classes de domínio + 5 enums · validação de JWT pelo JWKS do Supabase (ES256) · CRUD de usuários com RN09, RN10 e RN11 · `./mvnw clean verify` verde, 38 testes |
+| Banco | 🟢 projeto Supabase **ToolRent** ativo (`xosbuvwwuobmroqfylwu`); migrations `0001` (schema) e `0002` (RLS ligado) aplicadas em 13/11/2026 e `0003` (políticas da tabela `usuario`) em 16/11/2026; políticas das **demais** tabelas pendentes — ver [`policies/README.md`](supabase/policies/README.md) |
 | Telas iniciais | ✅ implementadas e mergeadas — TT05 (PR #31), TT06 (PR #33), TT07 (PR #34) · `flutter analyze` limpo e `flutter test` verde |
-| Classes de domínio | ⬜ diagrama pronto e mergeado; implementação na **Sprint 3** — TT01 (Nailan) e TT02 (Lincoln) |
-| Diagramas | ✅ os **cinco** do livro: casos de uso · classes · pacotes · sequência · atividades · mais 2 de estados ([ADR 0015](docs/decisoes/0015-diagramas-conforme-engenharia-de-software-moderna.md)) |
+| Classes de domínio | ✅ as 10 classes + 5 enums em `api/.../domain/`, mergeadas — TT01 (PR #41) e TT02 (PR #42); objetos Java puros, conforme o diagrama |
+| App Flutter — login | ✅ o seletor de perfil provisório foi removido na US01; o perfil do JWT decide a tela |
+| Diagramas | ✅ os **cinco** do livro: casos de uso · classes · pacotes · sequência · atividades · mais 2 de estados ([ADR 0015](docs/decisoes/0015-diagramas-conforme-engenharia-de-software-moderna.md)) · a sequência do UC05 já está desenhada em [`sprint-4/`](docs/diagramas/sprint-4/sequencia-uc05.md) |
 
-> ⚠️ **A Sprint 3 é domínio + autenticação — e só isso.** As classes de domínio (TT01, TT02) são
-> **objetos Java puros**: sem JPA/`@Entity`, sem SQL, sem cálculo, sem validação de transição —
-> isso é serviço das Sprints 5 e 6. Se alguém pedir endpoint de reserva, cálculo de valores ou
-> tela de cadastro "para a Sprint 3", é sprint futura — confirme antes. Guardrails completos no
-> [plano da sprint](docs/sprints/sprint-3.md#guardrails--leia-antes-de-pedir-código-a-uma-ia).
+> ⚠️ **A Sprint 4 é cadastro de clientes, de ferramentas/categorias e a consulta de
+> disponibilidade — e só isso.** As classes de domínio **já existem e não mudam**: nada de
+> `@Entity` nelas, a persistência vive no `repository/`. **Nenhum cálculo de dinheiro** (RN04,
+> RN05 e RN06 são Sprint 6) · **nenhuma criação de reserva ou locação** (UC07 e UC09 são Sprint 5)
+> · **nenhuma validação de transição de estado** (RN08 é Sprint 5). US05 apenas **consulta** — a
+> pós-condição do UC05 é que nada muda. Se alguém pedir cálculo de multa, aprovação de reserva ou
+> devolução "para a Sprint 4", é sprint futura — confirme antes. Guardrails completos no
+> [plano da sprint](docs/sprints/sprint-4.md#guardrails--leia-antes-de-pedir-código-a-uma-ia).
 
 **Backlog:** GitHub Issues `#1` a `#16` = US01–US16. **Quadro de acompanhamento:**
 [Trello](https://trello.com/b/m3gakhP8/toolrent-backlog) — o GitHub Projects foi apagado

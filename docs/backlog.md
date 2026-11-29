@@ -27,7 +27,7 @@
 | [US03](#us03) | Cadastrar e consultar clientes | P0 | 3 | UC03 | 4 |
 | [US04](#us04) | Cadastrar ferramentas e categorias | P0 | 5 | UC04 | 4 |
 | [US05](#us05) | Consultar disponibilidade por período | P0 | 8 | UC05 | 4 |
-| [US06](#us06) | Consultar catálogo e preços | P0 | 3 | UC06 | 4 |
+| [US06](#us06) | Consultar catálogo e preços | P0 | 3 | UC06 | 5 |
 | [US07](#us07) | Solicitar reserva | P0 | 5 | UC07 | 5 |
 | [US08](#us08) | Aprovar ou recusar reservas | P0 | 5 | UC08 | 5 |
 | [US09](#us09) | Formalizar locação | P0 | 8 | UC09 | 5 |
@@ -143,6 +143,12 @@
 > **Como** cliente, **quero** consultar ferramentas, categorias e preços **para** escolher o que preciso.
 
 **Prioridade:** P0 · **Estimativa:** 3 · **UC:** UC06 · **RN:** RN09
+
+> 🔄 **Movida da Sprint 4 para a Sprint 5 em 29/11/2026.** A Sprint 4 fechava em 19 pontos contra
+> capacidade estimada de 10 a 13, e o [plano de sprints](agil/sprints.md#sprint-4--cadastros-e-catálogo--16-pontos)
+> já previa acionar esse corte caso a velocidade medida não confirmasse 19 — a Sprint 3 entregou
+> 10. US06 foi a escolhida porque é consulta somente-leitura que reaproveita o que a US04 cria:
+> adiá-la não bloqueia nenhuma outra história.
 
 **Critérios de aceite**
 
