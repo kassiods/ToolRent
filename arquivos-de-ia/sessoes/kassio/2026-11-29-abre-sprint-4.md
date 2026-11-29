@@ -211,15 +211,45 @@ provava que o host do pooler e o usuário estavam certos. Era a senha mesmo: a *
 do projeto é diferente da senha da conta Supabase. Vale a regra: **quando a credencial falha,
 descarte a corrupção de leitura antes de pedir uma nova.**
 
+## Quarta etapa — encerramento
+
+PR #47 mergeado pelo Kassio. Depois disso:
+
+- [x] **Sprint 1 encerrada.** Estava 🟡 desde 27/10 com três itens: dois eram revisão de equipe,
+      confirmada pelo Scrum Master, e o terceiro já estava resolvido havia semanas — dizia que as
+      decisões #1, #2 e #5 "aguardam aprovação", mas os ADRs 0005, 0006 e 0007 estão em ✅ Aceita
+      desde 07/11
+- [x] **Faltava um diagrama em `sprint-4/`.** O Kassio perguntou se estava tudo certo e, ao
+      conferir em vez de confirmar, apareceu que o `sequencia-uc01.md` não tinha sido copiado. As
+      três histórias da Sprint 4 criam endpoint protegido, e o contrato 401/403 que elas seguem é
+      a Parte 2 desse diagrama — pela convenção do projeto, ele pertence à pasta da sprint.
+      **Eu tinha decidido deixá-lo de fora e não sinalizei que era uma decisão.** Copiado
+- [x] `docs/README.md` ainda dava a sequência do UC05 como ⬜ pendente — corrigido
+- [x] **ADR 0001:** a aprovação da stack foi registrada pelo que é — **verbal, sem evidência
+      externa anexada**, com a reafirmação do Scrum Master em 29/11/2026 marcada como segundo
+      testemunho, não como evidência. A linha "Evidência escrita anexada" ficou ⬜ de propósito
+- [x] Texto de abertura da Sprint 4 entregue ao Scrum Master para repassar à equipe
+
+### Por que o ADR 0001 não foi marcado como resolvido
+
+O Kassio disse que o professor liberou e mandou anotar. Anotei a reafirmação, mas **não escrevi
+que existe evidência escrita**, porque não existe. Inventar uma referência num ADR seria
+fabricar registro num artefato de avaliação — exatamente o risco que a pendência existe para
+evitar. O ADR agora diz com todas as letras que a aprovação foi verbal e o que fazer se um
+registro externo aparecer.
+
 ## Pendências
 
 - [ ] **Os logs de 14 a 16/11 continuam em falta** — quem implementou TT01, TT02, US01 e US02 não
-      registrou. A pasta do Lincoln segue sem nenhuma sessão
-- [ ] Revisar e mergear o PR [#47](https://github.com/kassiods/ToolRent/pull/47)
+      registrou. A pasta do Lincoln segue sem nenhuma sessão. É a pendência mais antiga e a mais
+      visível numa auditoria
 - [ ] **Trocar a senha das contas de teste** antes de a entrega sair da equipe — ela circulou por
       mensagem e está no histórico desta sessão. `administrador@teste.com` tem perfil
       ADMINISTRADOR, que passa pela RN09
-- [ ] Fechar a Sprint 1, ainda 🟡 no índice desde 27/10
-- [ ] Anexar ao ADR 0001 evidência escrita da aprovação do professor
+- [ ] **ADR 0001 — evidência externa da aprovação da stack.** Segue sem lastro fora do próprio
+      repositório. Um e-mail de confirmação com a resposta do professor resolve
+- [ ] ADR 0015 — mesmo padrão, risco menor: o recorte de diagramas foi apresentado e não houve
+      objeção, mas não há registro
 - [ ] Políticas de RLS de `reserva`, `locacao` e `pagamento` — Sprints 5 e 6
 - [ ] Desenhar `sprint-5/sequencia-uc09.md` antes do código da Sprint 5
+- [ ] Sprint 5 está em 24 pontos e US12 em 13 — reavaliar ao planejar, a DoR manda quebrar

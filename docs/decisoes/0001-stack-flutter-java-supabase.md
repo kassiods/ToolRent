@@ -84,8 +84,22 @@ A aprovação foi obtida.
 |---|---|
 | Apresentado ao professor em | 27/10/2026 |
 | Resposta | Aprovado |
+| Forma da aprovação | **Verbal** |
 | Registrado por | Kassio de Sousa Dias (@kassiods) |
+| Reafirmado por | Kassio de Sousa Dias, em 29/11/2026 |
+| Evidência escrita anexada | ⬜ nenhuma — ver nota abaixo |
 
 Com isso, Flutter, Spring Boot e Supabase passam a ser a stack oficial do projeto. O Java 21 e o Maven, exigidos pelo enunciado, permanecem no módulo `api/`.
 
-> Se o professor pedir evidência escrita da aprovação (mensagem, e-mail ou ata de aula), anexe a referência nesta tabela. Aprovação verbal não registrada é difícil de sustentar numa avaliação.
+> **Sobre a forma da aprovação.** Ela foi verbal, e **não há mensagem, e-mail ou ata anexados**.
+> Em 29/11/2026 o Scrum Master reafirmou que a aprovação aconteceu e que a stack está liberada —
+> o que é um segundo testemunho datado de quem estava presente, não uma evidência externa.
+>
+> Isso é registrado aqui de propósito, em vez de omitido. O guia mestre veda nuvem e API remota
+> sem aprovação explícita, e é esta decisão que autoriza toda a arquitetura do projeto. Se a
+> aprovação for questionada numa avaliação, não há correção possível a essa altura — o sistema
+> inteiro é Flutter + Spring Boot + Supabase.
+>
+> **Se em algum momento surgir um registro externo** — mensagem no grupo da turma, e-mail,
+> comentário dele numa Issue, ata de aula —, acrescente a referência na linha "Evidência escrita
+> anexada". Um e-mail de confirmação enviado hoje, com a resposta dele, resolve.
