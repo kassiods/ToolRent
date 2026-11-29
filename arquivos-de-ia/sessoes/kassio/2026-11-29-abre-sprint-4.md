@@ -106,9 +106,10 @@ gitignored, então o *asset bundle* não compila: `No file or variants found for
 defeito do repositório — a CI faz `cp .env.example .env` antes do `pub get` —, mas é passo de
 setup que não estava em nenhum plano de sprint. Entrou nos guardrails da Sprint 4.
 
-**Não verificado:** a renderização dos dois diagramas novos na página do GitHub, que o checklist
-de `docs/diagramas/README.md` exige. A conferência feita foi estática. Precisa ser feita na página
-do PR, como nas sessões de 07/11.
+A renderização dos dois diagramas novos na página do GitHub — exigida pelo checklist de
+`docs/diagramas/README.md` — ficou pendente neste ponto da sessão, com só a conferência estática
+feita. **Foi conferida depois, no navegador**, junto com o resto do trabalho de quadro e Issues;
+ver a seção seguinte.
 
 ## Erros e tropeços desta sessão
 
@@ -126,14 +127,35 @@ do PR, como nas sessões de 07/11.
 3. **O `print` do verificador quebrou** com `UnicodeEncodeError` ao imprimir emoji no console
    cp1252. Resolvido com `PYTHONIOENCODING=utf-8`
 
-## Pendências
+## O que foi feito depois, na mesma sessão
 
-- [ ] **Subir a branch e abrir o PR** `docs/abre-sprint-4` — a implementação não começa antes do merge
-- [ ] **Conferir a renderização** dos dois diagramas novos na página do PR
-- [ ] **Quadro no Trello:** mover TT01/TT02/US01/US02 para ✅ e criar/posicionar os cartões de
-      US03, US04 e US05 com os responsáveis
-- [ ] **Issues:** fechar #1, #2, #21 e #22; refinar #3, #4 e #5 à DoR com o diagrama de cada uma;
-      comentar em #6 a mudança para a Sprint 5
+- [x] **Branch subida e PR [#46](https://github.com/kassiods/ToolRent/pull/46) aberto.** CI verde
+      nos três jobs: API (Java 21), App (Flutter) e Verificação de segredos
+- [x] **Renderização conferida no navegador**, nos dois diagramas novos — era exigência do
+      checklist de `diagramas/README.md` e tinha ficado pendente na seção de verificação acima.
+      `sequencia-uc05.md` renderiza os seis participantes e os dois `alt` aninhados;
+      `classes.md` renderiza igual à fonte
+- [x] **Issues #3, #4 e #5 reescritas à DoR** — com o diagrama que especifica cada uma, o
+      responsável, a dependência e os pontos críticos
+- [x] **Issues #2 e #21 fechadas** com os PRs #44 e #41 (as #1 e #22 já estavam); **#6 comentada**
+      com a mudança para a Sprint 5
+- [x] **Quadro ajustado:** US03 e US04 em 🔨 Em andamento, US05 em 📐 Diagrama enquanto o PR #46
+      não entra, US06 remarcada para a Sprint 5. Os três atribuídos como membros dos cartões,
+      pela interface — o MCP do Trello não tem `add_member` no conjunto de ações
+- [x] **`app/.env` instalado** a partir do arquivo que o Kassio indicou. Três chaves conferidas
+      contra o `.env.example`, nenhum valor exposto no histórico da sessão, arquivo gitignored.
+      `flutter analyze` e `flutter test` reconfirmados verdes com o env real
+
+### Defeito nº 5 encontrado nessa etapa
+
+As Issues #3, #4 e #5 **divergiam da matriz no nome da branch** (`feat/US03-cadastrar-e-consultar-clientes`
+contra `feat/US03-gerenciar-clientes`, e equivalentes nas outras duas) e ainda apontavam
+`casos-de-uso.puml`, removido pelo [ADR 0008](../../../docs/decisoes/0008-mermaid-no-lugar-do-plantuml.md)
+em 07/11. Os links de referência também apontavam para o nome antigo do repositório: a correção de
+27/10 tocou os arquivos versionados, não o corpo das Issues. Alinhadas à matriz, que se declara a
+fonte da entrega.
+
+## Pendências
 - [ ] **Os logs de 14 a 16/11 continuam em falta** — quem implementou TT01, TT02, US01 e US02 não
       registrou. A pasta do Lincoln segue sem nenhuma sessão
 - [ ] Políticas de RLS de `reserva`, `locacao` e `pagamento` — Sprints 5 e 6
