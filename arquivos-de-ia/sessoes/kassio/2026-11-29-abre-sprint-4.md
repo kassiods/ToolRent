@@ -17,8 +17,8 @@ desenvolvedores.
 Duas coisas que nenhum documento registrava:
 
 **A `main` local estava 21 commits atrás da remota.** A Sprint 3 foi implementada e mergeada entre
-14 e 16/11 — PRs #41 (TT01, Nailan), #42 (TT02, Lincoln), #43 (US01, Victor), #44 (US02, Victor) e
-#45 (botão de sair). Quem abrisse o repositório pelo clone local veria o projeto parado em 14/11.
+14 e 16/11 — PRs #41 (TT01, Nailan), #42 (TT02, Lincoln), #43 (US01, Victor), #44 (US02, Victor)
+e #45 (botão de sair). Quem abrisse o repositório pelo clone local veria o projeto parado em 14/11.
 
 **Os quatro pacotes estão mergeados, mas a documentação dizia o contrário.** A matriz dava US01 e
 US02 como 🔍 em revisão e TT01/TT02 como ⬜ não iniciadas, sem PR. O `CLAUDE.md` descrevia a API
@@ -156,6 +156,7 @@ em 07/11. Os links de referência também apontavam para o nome antigo do reposi
 fonte da entrega.
 
 ## Pendências
+
 - [ ] **Os logs de 14 a 16/11 continuam em falta** — quem implementou TT01, TT02, US01 e US02 não
       registrou. A pasta do Lincoln segue sem nenhuma sessão
 - [ ] Políticas de RLS de `reserva`, `locacao` e `pagamento` — Sprints 5 e 6
