@@ -52,7 +52,7 @@ docs/diagramas/
 ├── sprint-1/     casos de uso — a fronteira do sistema (referência permanente)
 ├── sprint-2/     pacotes · atividades · sequência · classes · ciclos de vida
 ├── sprint-3/     sequência de UC01 · classes · estados (cópias) — tudo que a Sprint 3 implementa
-├── sprint-4/     sequência de UC05 · classes (cópia) — tudo que a Sprint 4 implementa
+├── sprint-4/     sequência de UC05 · classes e sequência de UC01 (cópias) — tudo que a Sprint 4 implementa
 └── sprint-5/     (a criar) sequência de UC09 + cópias do que a sprint implementar
 ```
 
@@ -73,7 +73,7 @@ todas as sprints e não é copiado.
 | 2 | Classes de domínio | **classes** | [`sprint-2/classes.md`](sprint-2/classes.md) · cópias em [`sprint-3/`](sprint-3/classes.md) e [`sprint-4/`](sprint-4/classes.md) | **Sprints 3 e 4** | ✅ |
 | 2 | Estados da Reserva | estados ⚠️ | [`sprint-2/estados-reserva.md`](sprint-2/estados-reserva.md) · cópia em [`sprint-3/`](sprint-3/estados-reserva.md) | **Sprint 3** | ✅ |
 | 2 | Estados da Locação | estados ⚠️ | [`sprint-2/estados-locacao.md`](sprint-2/estados-locacao.md) · cópia em [`sprint-3/`](sprint-3/estados-locacao.md) | **Sprint 3** | ✅ |
-| 3 | Autenticar e autorizar por perfil (UC01) | **sequência** | [`sprint-3/sequencia-uc01.md`](sprint-3/sequencia-uc01.md) | Sprint 3 | ✅ |
+| 3 | Autenticar e autorizar por perfil (UC01) | **sequência** | [`sprint-3/sequencia-uc01.md`](sprint-3/sequencia-uc01.md) · cópia em [`sprint-4/`](sprint-4/sequencia-uc01.md) | Sprint 3 · **Parte 2 na Sprint 4** | ✅ |
 | 4 | Consultar disponibilidade (UC05) | **sequência** | [`sprint-4/sequencia-uc05.md`](sprint-4/sequencia-uc05.md) | Sprint 4 | ✅ |
 | 5 | Formalizar locação (UC09) | **sequência** | `sprint-5/sequencia-uc09.md` | Sprint 5 | ⬜ |
 

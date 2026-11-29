@@ -87,7 +87,9 @@ docs/
 | Diagrama de classes | 1.0 | ✅ [`sprint-2/classes.md`](diagramas/sprint-2/classes.md) |
 | Diagramas de estados | 1.0 | ✅ Reserva e Locação, em [`sprint-2/`](diagramas/sprint-2/) |
 | Diagrama de sequência | 1.0 | ✅ [`sprint-2/sequencia-abrir-tela-inicial.md`](diagramas/sprint-2/sequencia-abrir-tela-inicial.md) |
-| Sequência de UC05 e UC09 | — | ⬜ Sprints 4 e 5 |
+| Sequência de UC01 — login e o contrato 401/403 | 1.0 | ✅ [`sprint-3/sequencia-uc01.md`](diagramas/sprint-3/sequencia-uc01.md) |
+| Sequência de UC05 — disponibilidade | 1.0 | ✅ [`sprint-4/sequencia-uc05.md`](diagramas/sprint-4/sequencia-uc05.md) |
+| Sequência de UC09 — formalizar locação | — | ⬜ Sprint 5 |
 
 **Nenhuma decisão pendente.** As oito foram resolvidas em 07/11/2026 e viraram ADR — sete pela
 equipe e a #8 pelo professor, que indicou o livro

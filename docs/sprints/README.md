@@ -14,7 +14,7 @@ Uma pasta por entrega. Cada arquivo de sprint responde quatro perguntas:
 | Sprint | Tema | Documento | Situação |
 |---|---|---|---|
 | 0 | Fundação do repositório | — (ver [`../agil/sprints.md`](../agil/sprints.md)) | ✅ Concluída |
-| 1 | Casos de uso e backlog | — (ver [`../agil/sprints.md`](../agil/sprints.md)) | 🟡 Em andamento |
+| 1 | Casos de uso e backlog | — (ver [`../agil/sprints.md`](../agil/sprints.md)) | ✅ Encerrada em 29/11/2026 |
 | 2 | Os três diagramas do livro e as telas iniciais | [`sprint-2.md`](sprint-2.md) | ✅ Entregue em 13/11/2026 |
 | 3 | Domínio e autenticação | [`sprint-3.md`](sprint-3.md) | ✅ 4 pacotes mergeados em 15–16/11/2026 |
 | **4** | **Cadastros e catálogo** · 16 pontos | [`sprint-4.md`](sprint-4.md) | 🟡 **Aberta em 29/11/2026** |

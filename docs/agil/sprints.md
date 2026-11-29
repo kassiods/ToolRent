@@ -62,22 +62,29 @@ gantt
 
 ---
 
-## Sprint 1 — Casos de uso 🟡
+## Sprint 1 — Casos de uso ✅
 
 **Objetivo:** entregar a documentação de requisitos exigida na primeira entrega da disciplina.
+
+**Encerrada pelo Scrum Master em 29/11/2026.**
 
 | Tarefa | Status |
 |---|---|
 | Criar as 16 Issues no GitHub a partir do backlog | ✅ #1 a #16 |
 | Adicionar integrantes e professor como colaboradores | ✅ |
 | Aprovação do professor para a mudança de stack | ✅ ADR 0001 |
-| Revisar os 16 casos de uso com a equipe | ⬜ |
+| Revisar os 16 casos de uso com a equipe | ✅ revisão confirmada pelo Scrum Master em 29/11/2026 |
 | Diagrama de casos de uso em Mermaid, renderizado no GitHub | ✅ [`casos-de-uso.md`](../diagramas/sprint-1/casos-de-uso.md) |
 | Configurar o quadro de acompanhamento com as colunas do fluxo | ✅ [Trello](https://trello.com/b/m3gakhP8/toolrent-backlog) — 6 listas, 16 cartões |
-| **Resolver as decisões pendentes #1, #2 e #5** | 🟡 propostas em [ADR 0005](../decisoes/0005-login-proprio-do-cliente.md), [0006](../decisoes/0006-reserva-bloqueia-apenas-apos-aprovacao.md) e [0007](../decisoes/0007-locacao-presencial-sem-reserva.md) — aguardam aprovação |
-| Revisar o documento antes da entrega | ⬜ |
+| **Resolver as decisões pendentes #1, #2 e #5** | ✅ [ADR 0005](../decisoes/0005-login-proprio-do-cliente.md), [0006](../decisoes/0006-reserva-bloqueia-apenas-apos-aprovacao.md) e [0007](../decisoes/0007-locacao-presencial-sem-reserva.md) — as três em **Aceita** desde 07/11/2026 |
+| Revisar o documento antes da entrega | ✅ revisão confirmada pelo Scrum Master em 29/11/2026 |
 
 **Critério de conclusão:** documento e diagrama coerentes entre si, 16 Issues criadas, colaboradores adicionados.
+
+> O documento de casos de uso foi exercitado em três sprints desde então: UC01 e UC02 viraram
+> código na Sprint 3, UC03, UC04 e UC05 especificam a Sprint 4, e o diagrama de casos de uso
+> continua sendo a referência permanente de todas elas. Nenhuma divergência entre documento e
+> diagrama apareceu nesse uso.
 
 ---
 
