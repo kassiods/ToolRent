@@ -8,6 +8,9 @@
 >
 > Nasceu na Sprint 4, para implementação na Sprint 4 — ver [plano](../../sprints/sprint-4.md).
 
+> 👤 **Quem implementa:** **Victor Rennan Alves Sátiro** — US05, Issue #5, 8 pontos.
+> Depende da US04 (Nailan), que persiste a `Ferramenta` que esta consulta lê.
+
 UC05 é **consulta**: a pós-condição do caso de uso é explícita em que nenhum dado é alterado. O
 serviço lê, calcula e responde — não grava. É também o caso de uso mais reaproveitado do sistema:
 UC07 e UC09 o incluem, então o contrato desenhado aqui é o que as Sprints 5 e 6 vão consumir.

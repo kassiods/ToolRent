@@ -10,6 +10,9 @@
 > **As transições válidas são exatamente estas.** Qualquer outra é rejeitada na camada de
 > serviço, não escondida na interface (RN08, RN09).
 
+> 👤 **Quem implementou, na Sprint 3:** **Lincoln Gustavo de Brito Soares** — TT02, o enum
+> `EstadoReserva`. A validação das transições é serviço da Sprint 5, ainda sem dono.
+
 ```mermaid
 stateDiagram-v2
     direction LR

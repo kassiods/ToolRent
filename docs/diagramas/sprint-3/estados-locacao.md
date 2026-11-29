@@ -10,6 +10,9 @@
 > Esta é a entidade que cumpre a exigência da disciplina de **pelo menos uma entidade com
 > ciclo de vida de quatro ou mais estados**.
 
+> 👤 **Quem implementou, na Sprint 3:** **Lincoln Gustavo de Brito Soares** — TT02, o enum
+> `EstadoLocacao`. A validação das transições é serviço da Sprint 5, ainda sem dono.
+
 ```mermaid
 stateDiagram-v2
     direction LR

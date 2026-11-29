@@ -90,8 +90,20 @@ todas as sprints e não é copiado.
 2. Desenhe os diagramas que a entrega exige — **antes** de qualquer código
 3. **Copie para `sprint-N/` os diagramas de sprints anteriores que esta sprint implementa**,
    com a nota de "cópia de conveniência" no topo apontando a fonte editável
-4. Abra o PR só do diagrama, e só depois do merge comece a implementar
-5. Registre no plano da sprint, em [`../sprints/`](../sprints/), qual diagrama especifica qual pacote
+4. **Escreva no topo de cada diagrama quem o implementa** — ver abaixo
+5. Abra o PR só do diagrama, e só depois do merge comece a implementar
+6. Registre no plano da sprint, em [`../sprints/`](../sprints/), qual diagrama especifica qual pacote
+
+### Todo diagrama diz de quem é
+
+Desde 29/11/2026, **cada diagrama traz no cabeçalho um bloco `👤 Quem implementa`**, com o nome
+completo de quem é responsável e a história ou tarefa correspondente. Numa apresentação, quem
+está com a tela aberta não precisa lembrar de cor nem procurar no quadro — está no próprio
+arquivo, do lado do desenho.
+
+Quando um diagrama é implementado por mais de uma pessoa, liste cada uma com a sua parte. Quando
+é uma cópia de conveniência, o bloco descreve quem o usa **naquela sprint**, não quem o escreveu
+originalmente — a autoria original fica registrada na pasta onde o diagrama nasceu.
 
 ## Como escrever cada tipo
 

@@ -10,6 +10,16 @@
 >
 > Alterou o modelo? Altere este arquivo **no mesmo PR** ([ADR 0010](../../decisoes/0010-diagrama-antes-da-implementacao.md)).
 
+> 👤 **Quem usa este diagrama na Sprint 4**
+>
+> **Lincoln Gustavo de Brito Soares** — US03: persiste `Cliente`, com o vínculo opcional a `Usuario`.
+>
+> **Nailan Lucas dos Santos Nobre** — US04: persiste `Ferramenta` e `Categoria`, incluindo a associação `classifica`.
+>
+> **Victor Rennan Alves Sátiro** — US05: consulta `Ferramenta`, `Reserva`, `Locacao` e `Manutencao` para calcular disponibilidade; não grava nada.
+>
+> As classes em si foram implementadas na Sprint 3 por Nailan (TT01) e Lincoln (TT02) — aqui elas ganham persistência, não atributos novos.
+
 **10 classes de domínio** — dentro do intervalo de 9 a 13 exigido pela disciplina.
 Enumerações são tipos de valor e não contam como classe de domínio.
 

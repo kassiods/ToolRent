@@ -8,6 +8,9 @@
 >
 > Nasceu na Sprint 3, para implementação na Sprint 3 — ver [plano](../../sprints/sprint-3.md).
 
+> 👤 **Quem implementou, na Sprint 3:** **Victor Rennan Alves Sátiro** — US01 (PR #43), a Parte 1,
+> e US02 (PR #44), a primeira a consumir o contrato da Parte 2.
+
 A senha nunca passa pela API do ToolRent nem fica no banco da aplicação (RN10): quem autentica
 é o **Supabase Auth**. A API só **valida o JWT** e decide a autorização pelo perfil gravado na
 tabela `usuario` (RN09). O app não decide nada — exibe o que a API responder (ADR 0004).

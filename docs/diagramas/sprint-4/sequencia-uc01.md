@@ -6,6 +6,11 @@
 > [`../sprint-3/sequencia-uc01.md`](../sprint-3/sequencia-uc01.md).
 > Mudou o contrato? Edite a fonte e atualize esta cópia **no mesmo PR**, para nunca divergirem.
 
+> 👤 **Quem usa este diagrama na Sprint 4: os três.** Toda história cria endpoint protegido, e
+> todo endpoint protegido segue a Parte 2 — 401 sem token, 403 para perfil sem permissão, decisão
+> no `service/` e nunca no app. Vale para a US03 (Lincoln), a US04 (Nailan) e a US05 (Victor).
+> A Parte 1, o login em si, foi implementada por **Victor Rennan Alves Sátiro** na Sprint 3.
+
 > **Especificação da US01 e do contrato de autorização que a US02 consome.**
 > Documento correspondente: [`casos-de-uso.md`](../../casos-de-uso.md) (UC01) ·
 > [`backlog.md`](../../backlog.md#us01) · regras RN09 e RN10 ·

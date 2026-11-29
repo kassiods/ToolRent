@@ -10,6 +10,12 @@
 >
 > Alterou o modelo? Altere este arquivo **no mesmo PR** ([ADR 0010](../../decisoes/0010-diagrama-antes-da-implementacao.md)).
 
+> 👤 **Quem implementou, na Sprint 3**
+>
+> **Nailan Lucas dos Santos Nobre** — TT01: `Usuario`, `Cliente`, `Categoria`, `Ferramenta`, `Manutencao` e os enums `PerfilUsuario`, `SituacaoFerramenta` e `EstadoManutencao`.
+>
+> **Lincoln Gustavo de Brito Soares** — TT02: `Reserva`, `Locacao`, `ItemLocacao`, `Devolucao`, `Pagamento` e os enums `EstadoReserva` e `EstadoLocacao`.
+
 **10 classes de domínio** — dentro do intervalo de 9 a 13 exigido pela disciplina.
 Enumerações são tipos de valor e não contam como classe de domínio.
 
