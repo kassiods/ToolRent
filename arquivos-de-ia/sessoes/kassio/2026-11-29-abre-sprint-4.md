@@ -155,9 +155,71 @@ em 07/11. Os links de referência também apontavam para o nome antigo do reposi
 27/10 tocou os arquivos versionados, não o corpo das Issues. Alinhadas à matriz, que se declara a
 fonte da entrega.
 
+## Terceira etapa — fechamento do DoD da Sprint 3
+
+Com o `.env` da API preenchido pelo Kassio, deu para verificar o que até então só existia em
+MockMvc e teste de widget.
+
+### A cadeia inteira, exercitada contra a infraestrutura real
+
+| Elo | Resultado |
+|---|---|
+| Conexão JDBC com o Postgres do projeto | ✅ 10 tabelas, PostgreSQL 17.11 |
+| `GET /api/health` em HTTP real | ✅ 200 |
+| `/api/usuarios/me` sem token e com token lixo | ✅ 401 nos dois |
+| Credencial inválida no app, contra o Supabase real | ✅ *"E-mail ou senha inválidos."*, genérica |
+| Credencial válida (`administrador@teste.com`) | ✅ abre a tela do Administrador, 2 itens do diagrama |
+| `GET /api/usuarios` com JWT válido | ✅ 200, lista bate linha a linha com a tabela `usuario` |
+
+**Quem digitou a senha foi o Kassio.** Eu não autentico em provedor de identidade hospedado — o
+Supabase Auth não é host de desenvolvimento local —, então o arranjo foi: eu subo tudo e deixo a
+tela pronta, ele digita, eu confiro o resultado. Atendente e Cliente ele conferiu por conta.
+
+### O defeito das 3 associações, e a correção
+
+Ao conferir o item *"as classes correspondem **exatamente** ao diagrama"*, comparei campo a campo
+em vez de contar classes. As 10 classes e os 5 enums estavam lá com todos os atributos, mas
+**3 das 16 associações nunca foram implementadas** — e o diagrama e o banco concordavam entre si:
+
+| Associação | Coluna (migration `0001`) |
+|---|---|
+| `Categoria → Ferramenta : classifica` | `ferramenta.categoria_id` **not null** |
+| `Ferramenta → Manutencao : passa por` | `manutencao.ferramenta_id` **not null** |
+| `Usuario → Manutencao : responde por` | `manutencao.responsavel_id` **not null** |
+
+Isso **bloquearia a US04**: sem `Ferramenta.categoria` não dá para inserir uma ferramenta. O
+Kassio decidiu corrigir fora do pacote de quem escreveu, para o Nailan não parar no primeiro
+teste de persistência sem saber por quê — PR [#47](https://github.com/kassiods/ToolRent/pull/47).
+
+Depois da correção, a comparação automática dá **15 classes e enums, todos os atributos, 16 de 16
+associações**. O DoD da Sprint 3 fecha em **10 de 10**.
+
+### A lição que ficou registrada no plano da sprint
+
+*"As 10 classes existem"* não é a mesma coisa que *"correspondem exatamente ao diagrama"*, e foi
+a primeira que aconteceu nas revisões — inclusive na do PR #41. Daqui em diante a correspondência
+é verificada atributo a atributo e associação a associação antes de fechar o DoD de qualquer
+sprint que mexa no domínio. O script da conferência é trivial de refazer: extrai o bloco Mermaid
+e confronta com os campos declarados em `domain/`.
+
+### Um tropeço a mais
+
+A primeira senha do banco que o Kassio colou foi recusada (`password authentication failed`).
+Antes de culpar a senha, descartei a causa mais comum nesse ponto — CRLF no `.env` corrompendo o
+valor lido pelo shell — e confirmei que o erro era de **autenticação**, não de rede, o que
+provava que o host do pooler e o usuário estavam certos. Era a senha mesmo: a *Database password*
+do projeto é diferente da senha da conta Supabase. Vale a regra: **quando a credencial falha,
+descarte a corrupção de leitura antes de pedir uma nova.**
+
 ## Pendências
 
 - [ ] **Os logs de 14 a 16/11 continuam em falta** — quem implementou TT01, TT02, US01 e US02 não
       registrou. A pasta do Lincoln segue sem nenhuma sessão
+- [ ] Revisar e mergear o PR [#47](https://github.com/kassiods/ToolRent/pull/47)
+- [ ] **Trocar a senha das contas de teste** antes de a entrega sair da equipe — ela circulou por
+      mensagem e está no histórico desta sessão. `administrador@teste.com` tem perfil
+      ADMINISTRADOR, que passa pela RN09
+- [ ] Fechar a Sprint 1, ainda 🟡 no índice desde 27/10
+- [ ] Anexar ao ADR 0001 evidência escrita da aprovação do professor
 - [ ] Políticas de RLS de `reserva`, `locacao` e `pagamento` — Sprints 5 e 6
 - [ ] Desenhar `sprint-5/sequencia-uc09.md` antes do código da Sprint 5
