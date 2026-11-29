@@ -156,31 +156,40 @@ endpoint protegido retornando 403.
 
 ---
 
-## Sprint 4 — Cadastros e catálogo · 19 pontos
+## Sprint 4 — Cadastros e catálogo · 16 pontos
 
-| História | Pontos |
-|---|---|
-| US03 — Cadastrar clientes | 3 |
-| US04 — Cadastrar ferramentas e categorias | 5 |
-| US05 — Consultar disponibilidade | 8 |
-| US06 — Consultar catálogo | 3 |
+| História | Pontos | Responsável |
+|---|---|---|
+| US03 — Cadastrar clientes | 3 | Lincoln |
+| US04 — Cadastrar ferramentas e categorias | 5 | Nailan |
+| US05 — Consultar disponibilidade | 8 | Victor |
 
-> ⚠️ **19 pontos passa da capacidade estimada.** Se a velocidade medida nas Sprints 2 e 3 não confirmar essa capacidade, mova US06 para a Sprint 5.
+Plano detalhado em [`../sprints/sprint-4.md`](../sprints/sprint-4.md).
 
-**Atenção:** US05 é a primeira história com lógica real (sobreposição de períodos). Reserve tempo para os testes de borda.
+> 🔄 **US06 foi movida para a Sprint 5 em 29/11/2026**, acionando o corte que a versão anterior
+> deste plano já previa: os 19 pontos originais passavam da capacidade estimada e a Sprint 3
+> entregou 10. Restam 16 — ainda acima de 13, e por isso a ordem de merge importa: US05 é a
+> última a entrar.
+
+**Atenção:** US05 é a primeira história com lógica real (sobreposição de períodos). Reserve tempo para os testes de borda — os critérios de aceite exigem os quatro casos de sobreposição.
 
 ---
 
-## Sprint 5 — Reservas e locação · 21 pontos
+## Sprint 5 — Reservas e locação · 24 pontos
 
 | História | Pontos |
 |---|---|
+| US06 — Consultar catálogo | 3 |
 | US07 — Solicitar reserva | 5 |
 | US08 — Aprovar ou recusar reservas | 5 |
 | US09 — Formalizar locação | 8 |
 | US10 — Registrar retirada | 3 |
 
 **Entrega demonstrável:** fluxo completo do pedido do cliente até a ferramenta saindo da loja.
+
+> ⚠️ **24 pontos, com US06 recebida da Sprint 4.** É a sprint mais carregada depois da 6. Ao
+> planejá-la, reavalie com a velocidade medida nas Sprints 3 e 4 — US06 e US10 são as candidatas
+> naturais a sair, por não bloquearem nenhuma outra história.
 
 ---
 
