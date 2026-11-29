@@ -1,0 +1,140 @@
+# Sessão — Abertura da Sprint 4 e fechamento documental da Sprint 3
+
+- **Data:** 29/11/2026
+- **Integrante:** Kassio de Sousa Dias
+- **Ferramenta:** Claude Code
+- **Relacionado a:** Sprint 4 · US03, US04, US05 · Issues #3, #4, #5 · branch `docs/abre-sprint-4`
+
+---
+
+## Objetivo
+
+Ler todos os arquivos de IA, reportar o estado real do projeto e preparar a Sprint 4 para os três
+desenvolvedores.
+
+## O que a leitura revelou
+
+Duas coisas que nenhum documento registrava:
+
+**A `main` local estava 21 commits atrás da remota.** A Sprint 3 foi implementada e mergeada entre
+14 e 16/11 — PRs #41 (TT01, Nailan), #42 (TT02, Lincoln), #43 (US01, Victor), #44 (US02, Victor) e
+#45 (botão de sair). Quem abrisse o repositório pelo clone local veria o projeto parado em 14/11.
+
+**Os quatro pacotes estão mergeados, mas a documentação dizia o contrário.** A matriz dava US01 e
+US02 como 🔍 em revisão e TT01/TT02 como ⬜ não iniciadas, sem PR. O `CLAUDE.md` descrevia a API
+como *"esqueleto; só o endpoint de verificação"* quando ela já tinha 10 classes de domínio,
+validação de JWT por JWKS e o CRUD de usuários.
+
+**Não há registro de sessão de 14 a 16/11** — três dias, quatro PRs, nenhum log. O último commit
+do projeto antes desta sessão era de 16/11; treze dias de silêncio.
+
+## O que foi feito
+
+| Mudança | Onde |
+|---|---|
+| Diagrama de **sequência do UC05** — o portão do ADR 0010 para a Sprint 4 | `docs/diagramas/sprint-4/sequencia-uc05.md` |
+| Cópia de conveniência do diagrama de classes | `docs/diagramas/sprint-4/classes.md` |
+| Plano da Sprint 4: 3 pacotes, ordem de merge, guardrails, DoD | `docs/sprints/sprint-4.md` |
+| US06 movida para a Sprint 5; Sprint 4 passa a 16 pontos e Sprint 5 a 24 | `agil/sprints.md`, `backlog.md`, `rastreabilidade.md` |
+| US01, US02, TT01 e TT02 marcadas ✅ com os PRs #41–#44 | `agil/rastreabilidade.md` |
+| RLS: cada política passa a entrar no pacote da história que cria a tabela | `supabase/policies/README.md`, `sprint-3.md`, `sprint-4.md` |
+| Estado atual reescrito com a realidade do código | `CLAUDE.md` |
+| Índice de sprints, parado na Sprint 2, atualizado até a 4 | `docs/sprints/README.md` |
+
+## Decisões tomadas
+
+As três foram levadas ao Kassio antes de escrever o plano, porque mudavam materialmente o
+resultado — nenhuma foi escolhida pela IA:
+
+| Decisão | Escolha |
+|---|---|
+| Escopo da Sprint 4 | **16 pontos** — US06 para a Sprint 5, acionando o corte que o plano já previa caso a velocidade não confirmasse 19. A Sprint 3 entregou 10 |
+| Políticas de RLS pendentes | **Cada tabela com a sua sprint** — `cliente` na US03, `ferramenta`/`categoria` na US04, as demais nas Sprints 5 e 6 |
+| Distribuição | **Por afinidade com o que cada um já fez** — US03 Lincoln, US04 Nailan, US05 Victor |
+
+Sobre a última: na Sprint 3, Victor fez as duas histórias pontuadas (16 commits) enquanto Nailan e
+Lincoln fizeram as classes de domínio. A US05 foi para ele porque construiu o filtro JWT e a
+camada `service/`, que é onde a disponibilidade mora — não porque "sobrou" para ele.
+
+**O recorte de diagramas do ADR 0015 deixou de ser pendência.** A equipe apresentou e o professor
+não fez objeção. O Kassio optou por não anexar isso ao ADR; registrado aqui que o item saiu da
+lista por ausência de objeção — que **não** é a mesma coisa que aprovação registrada, e o ADR se
+sustenta pelo próprio argumento.
+
+## O que foi rejeitado
+
+- **Declarar a Sprint 3 concluída.** Os quatro pacotes estão mergeados, mas o DoD tinha item
+  aberto (RLS das demais tabelas) e dois itens que não dá para verificar daqui: login ponta a
+  ponta num dispositivo e o estado dos cartões/Issues. A linha do `CLAUDE.md` diz o que está
+  mergeado e o que falta fechar, em vez de carimbar "entregue"
+- **Editar o ADR 0015 para registrar o silêncio do professor como aprovação.** Proposto, e o
+  Kassio preferiu deixar como está. Seria registro honesto se escrito como "sem objeção", mas não
+  foi pedido
+- **Escrever as políticas de RLS de `reserva`, `locacao` e `pagamento` agora** para cumprir o DoD
+  da Sprint 3 ao pé da letra. Seria regra de acesso para tabela que nenhum endpoint usa:
+  impossível de testar de verdade e fácil de ficar errada
+- **Mexer em qualquer arquivo de código.** A sprint se abre com diagrama e plano; o código é dos
+  três desenvolvedores
+- **Decidir o escopo, o RLS e a distribuição por conta própria.** `CLAUDE.md` regra 2 — as três
+  foram ao Kassio
+
+## Defeitos encontrados no caminho
+
+| # | Defeito | Correção |
+|---|---|---|
+| 1 | **RN02 mantinha um bloco "Pendência"** perguntando se reserva `SOLICITADA` bloqueia a disponibilidade — respondido pelo ADR 0006 em 07/11. Quem fosse implementar a US05 leria uma decisão em aberto que não está em aberto | Bloco reescrito como ✅ resolvida, apontando o ADR |
+| 2 | `supabase/policies/README.md` dizia que **faltava aplicar a migration `0003`**, aplicada e verificada em 16/11 — o próprio parágrafo contradizia a tabela abaixo dele | Texto corrigido |
+| 3 | `CLAUDE.md` **atribuía a US01 ao Nailan**; quem a fez foi o Victor. O `sprint-3.md` já registrava certo | `CLAUDE.md` corrigido |
+| 4 | `docs/sprints/README.md` parou na Sprint 2, com ela como *"implementação a iniciar"* | Índice atualizado até a Sprint 4 |
+
+## Verificação
+
+```
+cd api && ./mvnw --batch-mode clean verify   ->  BUILD SUCCESS - 38 testes, 0 falhas (22,4 s)
+cd app && flutter analyze                    ->  No issues found!
+cd app && flutter test                       ->  All tests passed! (38 testes)
+Links relativos de todos os .md              ->  0 quebrados (repositorio inteiro)
+Cercas ``` e blocos mermaid                  ->  os 5 avisos de cerca e os 13 de nao-ASCII
+                                                 sao pre-existentes e identicos ao HEAD;
+                                                 os arquivos novos estao balanceados e
+                                                 100% ASCII no bloco mermaid
+git ls-files | grep .env                     ->  nenhum .env versionado
+```
+
+**`flutter test` falha num clone limpo.** O `pubspec.yaml` declara `.env` como asset e o arquivo é
+gitignored, então o *asset bundle* não compila: `No file or variants found for asset: .env`. Não é
+defeito do repositório — a CI faz `cp .env.example .env` antes do `pub get` —, mas é passo de
+setup que não estava em nenhum plano de sprint. Entrou nos guardrails da Sprint 4.
+
+**Não verificado:** a renderização dos dois diagramas novos na página do GitHub, que o checklist
+de `docs/diagramas/README.md` exige. A conferência feita foi estática. Precisa ser feita na página
+do PR, como nas sessões de 07/11.
+
+## Erros e tropeços desta sessão
+
+1. **O `sed` não casa emoji fora do BMP neste shell.** Três tentativas de trocar 🔍 por ✅ na
+   matriz falharam silenciosamente — a primeira ainda inseriu o ✅ **ao lado** do 🔍 em vez de
+   substituí-lo, deixando `| 🔍 ✅ |` em duas linhas. O caractere é astral (4 bytes) e se perde na
+   conversão de codepage do Git Bash no Windows; o ✅, que é BMP, passava. Resolvido com a
+   ferramenta de edição direta, que não passa pelo shell. **Vale para as próximas sessões:** não
+   use `sed` para mexer em emoji neste ambiente — e confira o resultado, porque falha sem erro
+2. **O primeiro verificador acusou 5 cercas desbalanceadas e 13 blocos Mermaid com não-ASCII.**
+   Quase virou "defeito encontrado" no relatório. São falsos positivos e pré-existentes: os
+   arquivos citam ``` como texto, e emoji em rótulo de nó renderiza bem no GitHub. Só não entrou
+   no relatório porque comparei com o `HEAD` antes de afirmar. É o mesmo tipo de falso positivo
+   registrado na sessão de 07/11 sobre Mermaid
+3. **O `print` do verificador quebrou** com `UnicodeEncodeError` ao imprimir emoji no console
+   cp1252. Resolvido com `PYTHONIOENCODING=utf-8`
+
+## Pendências
+
+- [ ] **Subir a branch e abrir o PR** `docs/abre-sprint-4` — a implementação não começa antes do merge
+- [ ] **Conferir a renderização** dos dois diagramas novos na página do PR
+- [ ] **Quadro no Trello:** mover TT01/TT02/US01/US02 para ✅ e criar/posicionar os cartões de
+      US03, US04 e US05 com os responsáveis
+- [ ] **Issues:** fechar #1, #2, #21 e #22; refinar #3, #4 e #5 à DoR com o diagrama de cada uma;
+      comentar em #6 a mudança para a Sprint 5
+- [ ] **Os logs de 14 a 16/11 continuam em falta** — quem implementou TT01, TT02, US01 e US02 não
+      registrou. A pasta do Lincoln segue sem nenhuma sessão
+- [ ] Políticas de RLS de `reserva`, `locacao` e `pagamento` — Sprints 5 e 6
+- [ ] Desenhar `sprint-5/sequencia-uc09.md` antes do código da Sprint 5
