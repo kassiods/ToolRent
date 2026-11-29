@@ -6,26 +6,31 @@ import java.util.UUID;
 public class Manutencao {
 
     private UUID id;
+    private Ferramenta ferramenta;
     private String motivo;
     private String descricao;
     private EstadoManutencao estado;
     private String resultado;
     private OffsetDateTime abertaEm;
     private OffsetDateTime concluidaEm;
+    private Usuario responsavel;
 
     public Manutencao() {
     }
 
-    public Manutencao(UUID id, String motivo, String descricao,
+    public Manutencao(UUID id, Ferramenta ferramenta, String motivo, String descricao,
                       EstadoManutencao estado, String resultado,
-                      OffsetDateTime abertaEm, OffsetDateTime concluidaEm) {
+                      OffsetDateTime abertaEm, OffsetDateTime concluidaEm,
+                      Usuario responsavel) {
         this.id = id;
+        this.ferramenta = ferramenta;
         this.motivo = motivo;
         this.descricao = descricao;
         this.estado = estado;
         this.resultado = resultado;
         this.abertaEm = abertaEm;
         this.concluidaEm = concluidaEm;
+        this.responsavel = responsavel;
     }
 
     public UUID getId() {
@@ -34,6 +39,14 @@ public class Manutencao {
 
     public void setId(UUID id) {
         this.id = id;
+    }
+
+    public Ferramenta getFerramenta() {
+        return ferramenta;
+    }
+
+    public void setFerramenta(Ferramenta ferramenta) {
+        this.ferramenta = ferramenta;
     }
 
     public String getMotivo() {
@@ -82,5 +95,13 @@ public class Manutencao {
 
     public void setConcluidaEm(OffsetDateTime concluidaEm) {
         this.concluidaEm = concluidaEm;
+    }
+
+    public Usuario getResponsavel() {
+        return responsavel;
+    }
+
+    public void setResponsavel(Usuario responsavel) {
+        this.responsavel = responsavel;
     }
 }

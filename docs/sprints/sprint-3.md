@@ -157,9 +157,11 @@ a secret key só existe no `.env` da **API** — jamais no app. Caminho completo
 
 ## Definition of Done da Sprint 3
 
-- [ ] As 10 classes de domínio existem e correspondem **exatamente** ao diagrama de classes
-      — ⚠️ **as 10 classes e os 5 enums existem, com todos os atributos do diagrama, mas
-      3 das 16 associações não foram implementadas** (ver [defeito aberto](#defeito-aberto--3-associações-faltando-no-domínio))
+- [x] As 10 classes de domínio existem e correspondem **exatamente** ao diagrama de classes
+      — conferido por comparação automática em 29/11/2026: **15 classes e enums, todos os
+      atributos do diagrama presentes, e 16 das 16 associações implementadas.** As 3 que
+      faltavam entraram pelo PR [#47](https://github.com/kassiods/ToolRent/pull/47)
+      (ver [defeito, agora corrigido](#defeito-corrigido--3-associações-que-faltavam-no-domínio))
 - [x] `./mvnw clean verify` passa na `main` — verificado em 29/11/2026: BUILD SUCCESS, 38 testes
 - [x] Login funciona de ponta a ponta: credencial válida abre a tela do perfil certo
       — verificado em 29/11/2026 com a API e o app rodando contra o Supabase real:
@@ -169,8 +171,8 @@ a secret key só existe no `.env` da **API** — jamais no app. Caminho completo
       a lista exibida bate linha a linha com o conteúdo real da tabela `usuario`.
       Credencial inválida foi testada antes, contra o mesmo Supabase: mensagem genérica
       *"E-mail ou senha inválidos."*, sem revelar se o e-mail existe.
-      **Só o perfil ADMINISTRADOR foi exercitado na interface** — Atendente e Cliente seguem
-      cobertos apenas por teste de widget
+      O perfil **ADMINISTRADOR** foi exercitado na interface nesta verificação; **Atendente e
+      Cliente foram conferidos pelo Scrum Master** na mesma data, também no app rodando
 - [x] Credencial inválida recebe mensagem genérica; requisição sem token recebe 401; perfil errado recebe 403
       — 18 testes em `UsuarioControllerSegurancaTest` (401 sem token, token inválido, expirado,
       assinatura inválida; 403 para inativo, sem linha e não-administrador) + `login_screen_test`
@@ -190,27 +192,39 @@ a secret key só existe no `.env` da **API** — jamais no app. Caminho completo
 
 ---
 
-## Defeito aberto — 3 associações faltando no domínio
+## Defeito corrigido — 3 associações que faltavam no domínio
 
 Encontrado em 29/11/2026, ao conferir campo a campo o código contra o
-[diagrama de classes](../diagramas/sprint-4/classes.md) para fechar o DoD.
+[diagrama de classes](../diagramas/sprint-4/classes.md) para fechar o DoD. **Corrigido no mesmo
+dia**, pelo PR [#47](https://github.com/kassiods/ToolRent/pull/47).
 
-As **10 classes e os 5 enums existem**, e **todos os atributos** do diagrama estão lá. Das
-**16 associações**, 13 foram implementadas. Faltam três:
+As **10 classes e os 5 enums existiam**, e **todos os atributos** do diagrama estavam lá. Das
+**16 associações**, 13 tinham sido implementadas. Faltavam três:
 
-| Associação no diagrama | Coluna no banco (migration `0001`, aplicada) | No código Java |
+| Associação no diagrama | Coluna no banco (migration `0001`, aplicada) | Campo adicionado |
 |---|---|---|
-| `Categoria "1" --> "0..*" Ferramenta : classifica` | `ferramenta.categoria_id` **not null** | ❌ `Ferramenta` não tem `categoria` |
-| `Ferramenta "1" --> "0..*" Manutencao : passa por` | `manutencao.ferramenta_id` **not null** | ❌ `Manutencao` não tem `ferramenta` |
-| `Usuario "1" --> "0..*" Manutencao : responde por` | `manutencao.responsavel_id` **not null** | ❌ `Manutencao` não tem `responsavel` |
+| `Categoria "1" --> "0..*" Ferramenta : classifica` | `ferramenta.categoria_id` **not null** | `Ferramenta.categoria` |
+| `Ferramenta "1" --> "0..*" Manutencao : passa por` | `manutencao.ferramenta_id` **not null** | `Manutencao.ferramenta` |
+| `Usuario "1" --> "0..*" Manutencao : responde por` | `manutencao.responsavel_id` **not null** | `Manutencao.responsavel` |
 
-As três são do pacote **TT01**. O diagrama e o banco concordam entre si; só o domínio divergiu.
+As três eram do pacote **TT01**. O diagrama e o banco concordavam entre si; só o domínio divergiu
+— e passou pela revisão do PR #41 sem ninguém notar, porque a conferência até então tinha sido
+por contagem de classes, não campo a campo.
 
-**Impacto imediato na Sprint 4:** `ferramenta.categoria_id` é `not null`, então a **US04**
-(Nailan) não consegue inserir uma ferramenta sem `Ferramenta.categoria`. É a primeira coisa que
-ele vai encontrar. As duas de `Manutencao` só pesam na US14 (Sprint 7), mas o defeito é o mesmo.
+**Por que foi corrigido fora do pacote de quem o escreveu:** `ferramenta.categoria_id` é
+`not null`, então a **US04** (Nailan) não conseguiria inserir uma ferramenta sem
+`Ferramenta.categoria` — seria a primeira coisa que ele encontraria, sem saber por quê. O Scrum
+Master optou por destravar antes de ele começar. As duas de `Manutencao` entraram junto: mesmo
+defeito, mesmo arquivo de diagrama, e evita um segundo PR na Sprint 7.
 
-**Como corrigir:** são três campos com *getter* e *setter*, no mesmo padrão das 13 associações já
-implementadas — não exige diagrama novo, porque o diagrama já especifica as três
-([ADR 0010](../decisoes/0010-diagrama-antes-da-implementacao.md) está cumprido). Cabe no PR da
-US04 para `Ferramenta.categoria`; as de `Manutencao` podem ir junto ou virar tarefa própria.
+**Não exigiu diagrama novo:** o diagrama já especificava as três, então o portão do
+[ADR 0010](../decisoes/0010-diagrama-antes-da-implementacao.md) já estava cumprido — era o código
+que estava atrás dele. São campos com *getter* e *setter*, no padrão das 13 associações já
+implementadas, sem anotação de persistência, sem regra e sem cálculo.
+
+### A lição de processo
+
+A conferência "as 10 classes existem" não é a mesma coisa que "correspondem **exatamente** ao
+diagrama", e foi a primeira que aconteceu nas revisões. Daqui em diante a correspondência é
+verificada **atributo a atributo e associação a associação** antes de fechar o DoD de qualquer
+sprint que mexa no domínio.

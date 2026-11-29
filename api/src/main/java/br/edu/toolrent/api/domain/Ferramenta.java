@@ -10,6 +10,7 @@ public class Ferramenta {
     private String codigo;
     private String nome;
     private String descricao;
+    private Categoria categoria;
     private BigDecimal tarifaDiaria;
     private int quantidade;
     private SituacaoFerramenta situacao;
@@ -20,13 +21,14 @@ public class Ferramenta {
     }
 
     public Ferramenta(UUID id, String codigo, String nome, String descricao,
-                      BigDecimal tarifaDiaria, int quantidade,
+                      Categoria categoria, BigDecimal tarifaDiaria, int quantidade,
                       SituacaoFerramenta situacao, boolean ativo,
                       OffsetDateTime criadoEm) {
         this.id = id;
         this.codigo = codigo;
         this.nome = nome;
         this.descricao = descricao;
+        this.categoria = categoria;
         this.tarifaDiaria = tarifaDiaria;
         this.quantidade = quantidade;
         this.situacao = situacao;
@@ -64,6 +66,14 @@ public class Ferramenta {
 
     public void setDescricao(String descricao) {
         this.descricao = descricao;
+    }
+
+    public Categoria getCategoria() {
+        return categoria;
+    }
+
+    public void setCategoria(Categoria categoria) {
+        this.categoria = categoria;
     }
 
     public BigDecimal getTarifaDiaria() {
