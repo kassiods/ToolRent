@@ -189,7 +189,7 @@ Quando pedirem apenas análise, **não altere arquivos**.
 | API Java | 🟡 10 classes de domínio + 5 enums · validação de JWT pelo JWKS do Supabase (ES256) · CRUD de usuários com RN09, RN10 e RN11 · `./mvnw clean verify` verde, 38 testes |
 | Banco | 🟢 projeto Supabase **ToolRent** ativo (`xosbuvwwuobmroqfylwu`); migrations `0001` (schema) e `0002` (RLS ligado) aplicadas em 13/11/2026 e `0003` (políticas da tabela `usuario`) em 16/11/2026; políticas das **demais** tabelas pendentes — ver [`policies/README.md`](supabase/policies/README.md) |
 | Telas iniciais | ✅ implementadas e mergeadas — TT05 (PR #31), TT06 (PR #33), TT07 (PR #34) · `flutter analyze` limpo e `flutter test` verde |
-| Classes de domínio | ✅ as 10 classes + 5 enums em `api/.../domain/`, mergeadas — TT01 (PR #41) e TT02 (PR #42); objetos Java puros, conforme o diagrama |
+| Classes de domínio | 🟡 as 10 classes + 5 enums existem em `api/.../domain/`, com todos os atributos do diagrama — TT01 (PR #41) e TT02 (PR #42), objetos Java puros. **Faltam 3 das 16 associações**: `Ferramenta→Categoria`, `Manutencao→Ferramenta` e `Manutencao→Usuario`. As três existem no diagrama e no banco; `ferramenta.categoria_id` é `not null`, então isso **bloqueia a US04** — ver [defeito](docs/sprints/sprint-3.md#defeito-aberto--3-associações-faltando-no-domínio) |
 | App Flutter — login | ✅ o seletor de perfil provisório foi removido na US01; o perfil do JWT decide a tela |
 | Diagramas | ✅ os **cinco** do livro: casos de uso · classes · pacotes · sequência · atividades · mais 2 de estados ([ADR 0015](docs/decisoes/0015-diagramas-conforme-engenharia-de-software-moderna.md)) · a sequência do UC05 já está desenhada em [`sprint-4/`](docs/diagramas/sprint-4/sequencia-uc05.md) |
 
