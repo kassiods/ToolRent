@@ -11,10 +11,14 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import br.edu.toolrent.api.service.AutoinativacaoException;
+import br.edu.toolrent.api.service.CatalogoConflitoException;
+import br.edu.toolrent.api.service.CatalogoDadosInvalidosException;
+import br.edu.toolrent.api.service.CatalogoNaoEncontradoException;
 import br.edu.toolrent.api.service.ChaveSecretaNaoConfiguradaException;
 import br.edu.toolrent.api.service.EmailJaCadastradoException;
 import br.edu.toolrent.api.service.FalhaAoCriarLoginException;
 import br.edu.toolrent.api.service.NaoAdministradorException;
+import br.edu.toolrent.api.service.NaoAtendenteException;
 import br.edu.toolrent.api.service.UsuarioInativoException;
 import br.edu.toolrent.api.service.UsuarioNaoEncontradoException;
 import br.edu.toolrent.api.service.UsuarioSemAcessoException;
@@ -45,6 +49,30 @@ public class ApiExceptionHandler {
     public ResponseEntity<Map<String, String>> naoAdministrador(
             NaoAdministradorException excecao) {
         return resposta(HttpStatus.FORBIDDEN, excecao.getMessage());
+    }
+
+    @ExceptionHandler(NaoAtendenteException.class)
+    public ResponseEntity<Map<String, String>> naoAtendente(
+            NaoAtendenteException excecao) {
+        return resposta(HttpStatus.FORBIDDEN, excecao.getMessage());
+    }
+
+    @ExceptionHandler(CatalogoNaoEncontradoException.class)
+    public ResponseEntity<Map<String, String>> catalogoNaoEncontrado(
+            CatalogoNaoEncontradoException excecao) {
+        return resposta(HttpStatus.NOT_FOUND, excecao.getMessage());
+    }
+
+    @ExceptionHandler(CatalogoConflitoException.class)
+    public ResponseEntity<Map<String, String>> conflitoNoCatalogo(
+            CatalogoConflitoException excecao) {
+        return resposta(HttpStatus.CONFLICT, excecao.getMessage());
+    }
+
+    @ExceptionHandler(CatalogoDadosInvalidosException.class)
+    public ResponseEntity<Map<String, String>> dadosDoCatalogoInvalidos(
+            CatalogoDadosInvalidosException excecao) {
+        return resposta(HttpStatus.BAD_REQUEST, excecao.getMessage());
     }
 
     @ExceptionHandler(AutoinativacaoException.class)

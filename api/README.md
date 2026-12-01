@@ -69,6 +69,25 @@ Cada pacote tem um `package-info.java` com suas regras específicas.
 
 **O teste da separação:** se um método de `service/` não pode ser testado sem subir um servidor, a fronteira foi violada.
 
+## Catálogo (US04)
+
+Os endpoints de leitura exigem usuário autenticado. Cadastro, edição e inativação de
+ferramentas, além de cadastro, edição e exclusão de categorias, exigem o perfil
+`ATENDENTE` na camada de serviço.
+
+| Método | Caminho | Comportamento |
+|---|---|---|
+| `GET` | `/api/categorias` | Lista categorias |
+| `POST` / `PUT` | `/api/categorias[/{id}]` | Cadastra ou edita categoria |
+| `DELETE` | `/api/categorias/{id}` | Exclui apenas se não houver ferramenta associada |
+| `GET` | `/api/ferramentas` | Lista ferramentas, inclusive inativas |
+| `POST` / `PUT` | `/api/ferramentas[/{id}]` | Cadastra ou edita ferramenta |
+| `DELETE` | `/api/ferramentas/{id}` | Inativa a ferramenta, preservando histórico |
+
+`tarifaDiaria` é persistida como `NUMERIC(12,2)` e validada como `BigDecimal` na API.
+O app envia o valor decimal como texto para evitar conversões monetárias em ponto
+flutuante.
+
 ---
 
 ## Regras de implementação
@@ -93,10 +112,10 @@ Ficam em `src/main/resources/application.yml`, sob `toolrent.calculo`.
 
 ## Estado atual
 
-Sprint 3, US01 em revisão: OAuth2 Resource Server ativo — o `JwtDecoder` valida a assinatura do
-JWT pelo JWKS público do Supabase (`<SUPABASE_URL>/auth/v1/.well-known/jwks.json`, ES256). A API
-**não usa chave nem secret do Supabase**: identidade vem do token; papel/perfil saem da tabela
-`usuario`.
+A API oferece a sessão e o CRUD de usuários (US01/US02), além do gerenciamento persistente
+do catálogo (US04). O `JwtDecoder` valida a assinatura do JWT pelo JWKS público do Supabase
+(`<SUPABASE_URL>/auth/v1/.well-known/jwks.json`, ES256). A API **não usa chave nem secret do
+Supabase** para o catálogo: identidade vem do token; papel e perfil saem da tabela `usuario`.
 
 ## Verificação executada
 

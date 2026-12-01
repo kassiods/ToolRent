@@ -58,11 +58,9 @@ Nenhuma cor literal em widget. Tudo sai de `core/app_theme.dart`, para que um aj
 
 ## Estado atual
 
-Sprint 0: estrutura, tema e tela de boas-vindas.
-
-A tela inicial é substituída pela tela de login na Sprint 3 (US01).
-
-As dependências de Supabase, HTTP e gerenciamento de estado estão listadas comentadas no `pubspec.yaml` e entram junto da história correspondente — não descomente sem a Issue aberta.
+O app tem login por perfil (US01), CRUD de usuários para Administrador (US02) e a tela de
+gerenciamento de ferramentas e categorias para Atendente (US04). As telas usam repositórios para
+chamar a API com o JWT da sessão atual; validação de regras e autorização permanecem na API.
 
 ## Verificação executada
 
