@@ -5,6 +5,7 @@
 - **Ferramenta** Codex
 - **Relacionado a** US03 · UC03 · RN09, RN11 · Issue #3
 - **Branch** `feat/US03-gerenciar-clientes`
+- **PR** [#49](https://github.com/kassiods/ToolRent/pull/49), em rascunho
 
 ## Objetivo
 
