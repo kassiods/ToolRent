@@ -5,7 +5,7 @@
 - **Ferramenta** Codex
 - **Relacionado a** US03 · UC03 · RN09, RN11 · Issue #3
 - **Branch** `feat/US03-gerenciar-clientes`
-- **PR** [#49](https://github.com/kassiods/ToolRent/pull/49), em rascunho
+- **PR** [#49](https://github.com/kassiods/ToolRent/pull/49), pronto para revisão
 
 ## Objetivo
 
@@ -42,8 +42,7 @@ Todos os clientes são inativados, conforme o DoD da Sprint 4, preservando o his
 ## O que foi rejeitado
 
 Não houve sugestão rejeitada explicitamente pelo integrante nesta sessão.
-As propostas e alterações ficaram no escopo US03. A aplicação no banco compartilhado
-permanece pendente por ausência de acesso configurado nesta cópia.
+As propostas e alterações ficaram no escopo US03.
 
 ## Verificação
 
@@ -61,8 +60,14 @@ permanece pendente por ausência de acesso configurado nesta cópia.
 - `app/.env` local criado a partir do exemplo para atender ao asset declarado.
   Nenhuma credencial foi incluída no diff.
 
+## Aplicação no Supabase
+
+Lincoln executou a migration 0004 no SQL Editor do projeto compartilhado em 01/12/2026
+e informou o retorno “Success. No rows returned”. A aplicação foi registrada com base nessa
+confirmação. A validação funcional no ambiente da equipe segue pendente.
+
 ## Pendências
 
-- Aplicar 0004 no projeto Supabase e conferir as políticas no ambiente compartilhado.
+- Conferir o comportamento das políticas no ambiente compartilhado.
 - Testar a operação com as credenciais e os dados do ambiente da equipe.
 - Revisão de colega e merge do PR. A Issue permanece pendente até a entrega completa.

@@ -30,7 +30,7 @@ de verdade e fácil de ficar errada.
 | Tabela | Política | Entra em | Status |
 |---|---|---|---|
 | `usuario` | Leitura para autenticados; escrita só ADMINISTRADOR; sem delete (RN11) | Sprint 3 · US02 | ✅ [`0003_politicas_usuario.sql`](../migrations/0003_politicas_usuario.sql) — aplicada em 16/11/2026 |
-| `cliente` | O perfil CLIENTE lê apenas o próprio registro | **Sprint 4 · US03** | 🟡 [`0004_politicas_cliente.sql`](../migrations/0004_politicas_cliente.sql) — testada localmente, aplicação no Supabase pendente |
+| `cliente` | O perfil CLIENTE lê apenas o próprio registro | **Sprint 4 · US03** | 🟡 [`0004_politicas_cliente.sql`](../migrations/0004_politicas_cliente.sql) — aplicação no SQL Editor confirmada por Lincoln em 01/12/2026; políticas testadas localmente |
 | `ferramenta`, `categoria` | Leitura liberada a autenticados; escrita por ATENDENTE | **Sprint 4 · US04** | 🟡 [`0005_politicas_ferramenta_categoria.sql`](../migrations/0005_politicas_ferramenta_categoria.sql) — aguarda aplicação após `0004` |
 | `reserva` | O perfil CLIENTE lê e cria apenas reservas próprias | Sprint 5 · US07 | ⬜ |
 | `locacao` | O perfil CLIENTE lê apenas locações próprias | Sprint 5 · US09 | ⬜ |
