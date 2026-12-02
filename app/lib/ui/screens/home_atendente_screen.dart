@@ -3,25 +3,29 @@ import 'package:flutter/material.dart';
 import '../../core/app_theme.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../../data/repositories/catalogo_repository.dart';
+import '../../data/repositories/cliente_repository.dart';
 import '../widgets/botao_sair.dart';
 import '../widgets/cartao_acao.dart';
 import 'catalogo_screen.dart';
+import 'clientes_screen.dart';
 import 'em_construcao_screen.dart';
 
 /// TT06 / Issue #27 — menu especificado pelo diagrama de atividades
 /// em docs/diagramas/sprint-2/atividades-tela-inicial.md.
 ///
-/// UC04 é implementado nesta sprint; as demais ações abrem a tela de espera.
+/// UC03 e UC04 são implementados nesta sprint.
 /// UC12 faz parte de UC09 e UC11 e não possui ação independente.
 class HomeAtendenteScreen extends StatelessWidget {
   const HomeAtendenteScreen({
     super.key,
     required this.authRepository,
     this.catalogoRepository,
+    this.clienteRepository,
   });
 
   final AuthRepository authRepository;
   final CatalogoRepository? catalogoRepository;
+  final ClienteRepository? clienteRepository;
 
   void _abrirCasoDeUso(
     BuildContext context, {
@@ -130,13 +134,17 @@ class HomeAtendenteScreen extends StatelessWidget {
               context,
               titulo: 'Cadastros',
               acoes: [
-                _acao(
-                  context,
+                CartaoAcao(
                   rotulo: 'Clientes',
                   icone: Icons.people_outline,
-                  codigoUc: 'UC03',
-                  nomeUc: 'Gerenciar clientes',
-                  sprintPrevista: 'Sprint 4',
+                  aoTocar: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => ClientesScreen(
+                        repositorio:
+                            clienteRepository ?? ApiClienteRepository(),
+                      ),
+                    ),
+                  ),
                 ),
                 CartaoAcao(
                   rotulo: 'Ferramentas e categorias',
