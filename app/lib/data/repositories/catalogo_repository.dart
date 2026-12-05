@@ -173,7 +173,7 @@ class ApiCatalogoRepository implements CatalogoRepository {
         headers: headers,
       );
       if (resposta.statusCode == 200) {
-        return (jsonDecode(resposta.body) as List<dynamic>)
+        return (jsonDecode(utf8.decode(resposta.bodyBytes)) as List<dynamic>)
             .map((item) => _lerFerramenta(item as Map<String, dynamic>))
             .toList();
       }

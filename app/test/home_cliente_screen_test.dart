@@ -6,13 +6,23 @@ import 'package:toolrent_app/ui/screens/login_screen.dart';
 import 'package:toolrent_app/ui/widgets/cartao_acao.dart';
 
 import 'support/fake_auth_repository.dart';
+import 'support/fake_catalogo_repository.dart';
+import 'package:toolrent_app/domain/entities/categoria.dart';
 
 void main() {
   group('HomeClienteScreen', () {
-    Future<FakeAuthRepository> abrirTelaDoCliente(WidgetTester tester) async {
+    Future<FakeAuthRepository> abrirTelaDoCliente(
+      WidgetTester tester, [
+      FakeCatalogoRepository? catalogo,
+    ]) async {
       final repositorio = FakeAuthRepository();
       await tester.pumpWidget(
-        MaterialApp(home: HomeClienteScreen(authRepository: repositorio)),
+        MaterialApp(
+          home: HomeClienteScreen(
+            authRepository: repositorio,
+            catalogoRepository: catalogo ?? FakeCatalogoRepository(),
+          ),
+        ),
       );
       return repositorio;
     }
@@ -37,10 +47,57 @@ void main() {
       await tester.tap(find.text('Catálogo e preços'));
       await tester.pumpAndSettle();
 
-      expect(find.byType(EmConstrucaoScreen), findsOneWidget);
-      expect(find.text('UC06'), findsOneWidget);
-      expect(find.text('Consultar catálogo e preços'), findsOneWidget);
-      expect(find.textContaining('Sprint 4'), findsOneWidget);
+      expect(find.text('Catálogo e preços'), findsOneWidget);
+      expect(
+        find.text('Nenhuma ferramenta ativa no catálogo.'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('combina categoria e busca, limpa filtros e abre os detalhes', (
+      tester,
+    ) async {
+      final catalogo = FakeCatalogoRepository(
+        categorias: [
+          const Categoria(id: 'a', nome: 'Elétricas'),
+          const Categoria(id: 'b', nome: 'Manuais'),
+        ],
+      );
+      await catalogo.cadastrarFerramenta(
+        codigo: 'F01',
+        nome: 'Furadeira',
+        descricao: 'Com controle de velocidade',
+        categoriaId: 'a',
+        tarifaDiaria: '25.5',
+        quantidade: 2,
+      );
+      await catalogo.cadastrarFerramenta(
+        codigo: 'M01',
+        nome: 'Martelo',
+        categoriaId: 'b',
+        tarifaDiaria: '7',
+        quantidade: 1,
+      );
+      await abrirTelaDoCliente(tester, catalogo);
+      await tester.tap(find.text('Catálogo e preços'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(ChoiceChip, 'Elétricas'));
+      await tester.pumpAndSettle();
+      expect(find.text('Martelo'), findsNothing);
+      await tester.enterText(find.byType(TextField), 'mart');
+      await tester.pumpAndSettle();
+      expect(find.text('Nenhuma ferramenta encontrada.'), findsOneWidget);
+      await tester.tap(find.text('Limpar filtros'));
+      await tester.pumpAndSettle();
+      expect(find.text('Martelo'), findsOneWidget);
+      await tester.enterText(find.byType(TextField), 'FURA');
+      await tester.pumpAndSettle();
+      expect(find.text('Martelo'), findsNothing);
+      await tester.tap(find.text('Furadeira'));
+      await tester.pumpAndSettle();
+      expect(find.text('F01'), findsOneWidget);
+      expect(find.text('Com controle de velocidade'), findsOneWidget);
+      expect(find.text(r'R$ 25,50 / dia'), findsOneWidget);
     });
 
     testWidgets('sequência: tocar em Solicitar reserva abre UC07', (

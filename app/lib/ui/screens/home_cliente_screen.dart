@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../core/app_theme.dart';
 import '../../data/repositories/auth_repository.dart';
+import '../../data/repositories/catalogo_repository.dart';
+import 'catalogo_cliente_screen.dart';
 import '../widgets/botao_sair.dart';
 import '../widgets/cartao_acao.dart';
 import 'em_construcao_screen.dart';
@@ -9,12 +11,16 @@ import 'em_construcao_screen.dart';
 /// TT07 / Issue #28 — menu especificado pelo diagrama de sequência
 /// em docs/diagramas/sprint-2/sequencia-abrir-tela-inicial.md.
 ///
-/// Nesta sprint, as ações apenas abrem a tela de espera do respectivo UC.
 /// O Cliente tem exatamente dois casos de uso: UC06 e UC07.
 class HomeClienteScreen extends StatelessWidget {
-  const HomeClienteScreen({super.key, required this.authRepository});
+  const HomeClienteScreen({
+    super.key,
+    required this.authRepository,
+    this.catalogoRepository,
+  });
 
   final AuthRepository authRepository;
+  final CatalogoRepository? catalogoRepository;
 
   void _abrirCasoDeUso(
     BuildContext context, {
@@ -61,11 +67,13 @@ class HomeClienteScreen extends StatelessWidget {
                 CartaoAcao(
                   rotulo: 'Catálogo e preços',
                   icone: Icons.storefront_outlined,
-                  aoTocar: () => _abrirCasoDeUso(
-                    context,
-                    codigoUc: 'UC06',
-                    nomeUc: 'Consultar catálogo e preços',
-                    sprintPrevista: 'Sprint 4',
+                  aoTocar: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => CatalogoClienteScreen(
+                        repositorio:
+                            catalogoRepository ?? ApiCatalogoRepository(),
+                      ),
+                    ),
                   ),
                 ),
                 CartaoAcao(

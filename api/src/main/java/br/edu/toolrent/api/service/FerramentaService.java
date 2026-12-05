@@ -31,7 +31,10 @@ public class FerramentaService {
     }
 
     public List<Ferramenta> listar(UUID authUserId) {
-        usuarioService.carregarSessao(authUserId);
+        Usuario solicitante = usuarioService.carregarSessao(authUserId);
+        if (solicitante.getPerfil() == PerfilUsuario.CLIENTE) {
+            return ferramentaRepository.listarAtivas();
+        }
         return ferramentaRepository.listar();
     }
 

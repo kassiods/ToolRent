@@ -66,6 +66,17 @@ class FerramentaServiceTest {
     }
 
     @Test
+    void clienteConsultaSomenteFerramentasAtivas() {
+        given(usuarioService.carregarSessao(AUTH_USER_ID))
+                .willReturn(new Usuario(UUID.randomUUID(), AUTH_USER_ID,
+                        "Cliente", "cliente@example.org", PerfilUsuario.CLIENTE,
+                        true, OffsetDateTime.now()));
+        ferramentaService.listar(AUTH_USER_ID);
+        verify(ferramentaRepository).listarAtivas();
+        verify(ferramentaRepository, never()).listar();
+    }
+
+    @Test
     @DisplayName("cadastra tarifa BigDecimal e preserva a categoria")
     void cadastraFerramenta() {
         atendenteAutenticado();

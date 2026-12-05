@@ -88,6 +88,11 @@ public class FerramentaRepository {
         return jdbc.query(SQL_LISTAR, Map.of(), new FerramentaRowMapper());
     }
 
+    public List<Ferramenta> listarAtivas() {
+        return jdbc.query(SELECT_COM_CATEGORIA + " where f.ativo order by f.nome, f.codigo",
+                Map.of(), new FerramentaRowMapper());
+    }
+
     public Optional<Ferramenta> buscarPorId(UUID id) {
         List<Ferramenta> encontradas = jdbc.query(
                 SQL_POR_ID, Map.of("id", id), new FerramentaRowMapper());
