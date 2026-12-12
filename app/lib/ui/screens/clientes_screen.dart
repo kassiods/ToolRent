@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../core/app_theme.dart';
+import '../widgets/area_cadastro.dart';
+import '../widgets/cartao_acao.dart';
 import '../../data/repositories/cliente_repository.dart';
 import '../../domain/entities/cliente.dart';
 
@@ -87,8 +89,9 @@ class _ClientesScreenState extends State<ClientesScreen> {
       if (mounted) await _carregar();
     } on ClienteException catch (erro) {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(erro.mensagem)));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(erro.mensagem)));
       }
     }
   }
@@ -96,34 +99,41 @@ class _ClientesScreenState extends State<ClientesScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('Clientes')),
-    body: Padding(
-      padding: const EdgeInsets.all(AppTheme.espacoLg),
-      child: Column(
-        children: [
-          TextField(
-            controller: _busca,
-            decoration: InputDecoration(
-              labelText: 'Buscar por nome ou documento',
-              suffixIcon: IconButton(
-                tooltip: 'Buscar clientes',
-                onPressed: _carregar,
-                icon: const Icon(Icons.search),
+    body: AreaCadastro(
+      child: Padding(
+        padding: const EdgeInsets.all(AppTheme.espacoLg),
+        child: Column(
+          children: [
+            Text(
+              'Localize um cadastro por nome ou documento.',
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+            const SizedBox(height: AppTheme.espacoMd),
+            TextField(
+              controller: _busca,
+              decoration: InputDecoration(
+                labelText: 'Buscar por nome ou documento',
+                suffixIcon: IconButton(
+                  tooltip: 'Buscar clientes',
+                  onPressed: _carregar,
+                  icon: const Icon(Icons.search),
+                ),
+              ),
+              onSubmitted: (_) => _carregar(),
+            ),
+            const SizedBox(height: AppTheme.espacoMd),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: FilledButton.icon(
+                onPressed: () => _editar(),
+                icon: const Icon(Icons.person_add_outlined),
+                label: const Text('Novo cliente'),
               ),
             ),
-            onSubmitted: (_) => _carregar(),
-          ),
-          const SizedBox(height: AppTheme.espacoMd),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: FilledButton.icon(
-              onPressed: () => _editar(),
-              icon: const Icon(Icons.person_add_outlined),
-              label: const Text('Novo cliente'),
-            ),
-          ),
-          const SizedBox(height: AppTheme.espacoMd),
-          Expanded(child: _conteudo()),
-        ],
+            const SizedBox(height: AppTheme.espacoMd),
+            Expanded(child: _conteudo()),
+          ],
+        ),
       ),
     ),
   );
@@ -151,19 +161,25 @@ class _ClientesScreenState extends State<ClientesScreen> {
       itemCount: _clientes.length,
       itemBuilder: (context, indice) {
         final cliente = _clientes[indice];
-        return ListTile(
-          title: Text(cliente.nome),
-          subtitle: Text(
-            '${cliente.documento} · ${cliente.ativo ? "Ativo" : "Inativo"}',
+        return Padding(
+          padding: const EdgeInsets.only(bottom: AppTheme.espacoSm),
+          child: Card(
+            child: ListTile(
+              leading: const IconeEmDestaque(icone: Icons.person_outline),
+              title: Text(cliente.nome),
+              subtitle: Text(
+                '${cliente.documento} · ${cliente.ativo ? "Ativo" : "Inativo"}',
+              ),
+              onTap: () => _editar(cliente),
+              trailing: cliente.ativo
+                  ? IconButton(
+                      tooltip: 'Inativar ${cliente.nome}',
+                      onPressed: () => _inativar(cliente),
+                      icon: const Icon(Icons.person_off_outlined),
+                    )
+                  : null,
+            ),
           ),
-          onTap: () => _editar(cliente),
-          trailing: cliente.ativo
-              ? IconButton(
-                  tooltip: 'Inativar ${cliente.nome}',
-                  onPressed: () => _inativar(cliente),
-                  icon: const Icon(Icons.person_off_outlined),
-                )
-              : null,
         );
       },
     );
@@ -262,52 +278,64 @@ class _FormularioClienteState extends State<_FormularioCliente> {
     appBar: AppBar(
       title: Text(_cliente == null ? 'Novo cliente' : 'Editar cliente'),
     ),
-    body: SingleChildScrollView(
-      padding: const EdgeInsets.all(AppTheme.espacoLg),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (_cliente != null && !_cliente!.ativo)
-            const Text('Cliente inativo'),
-          TextField(
-            controller: _nome,
-            enabled: !_salvando,
-            decoration: const InputDecoration(labelText: 'Nome *'),
-          ),
-          TextField(
-            controller: _documento,
-            enabled: !_salvando,
-            decoration: const InputDecoration(labelText: 'Documento *'),
-          ),
-          TextField(
-            controller: _telefone,
-            enabled: !_salvando,
-            keyboardType: TextInputType.phone,
-            decoration: const InputDecoration(labelText: 'Telefone'),
-          ),
-          TextField(
-            controller: _email,
-            enabled: !_salvando,
-            keyboardType: TextInputType.emailAddress,
-            decoration: const InputDecoration(labelText: 'E-mail'),
-          ),
-          TextField(
-            controller: _endereco,
-            enabled: !_salvando,
-            decoration: const InputDecoration(labelText: 'Endereço'),
-          ),
-          const SizedBox(height: AppTheme.espacoLg),
-          if (_erro != null) Text(_erro!),
-          if (_existente != null)
-            TextButton(
-              onPressed: _abrirExistente,
-              child: const Text('Abrir cadastro existente'),
+    body: AreaCadastro(
+      largura: 640,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(AppTheme.espacoLg),
+        child: Card(
+          child: Padding(
+            padding: const EdgeInsets.all(AppTheme.espacoMd),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (_cliente != null && !_cliente!.ativo)
+                  const Text('Cliente inativo'),
+                TextField(
+                  controller: _nome,
+                  enabled: !_salvando,
+                  decoration: const InputDecoration(labelText: 'Nome *'),
+                ),
+                const SizedBox(height: AppTheme.espacoSm),
+                TextField(
+                  controller: _documento,
+                  enabled: !_salvando,
+                  decoration: const InputDecoration(labelText: 'Documento *'),
+                ),
+                const SizedBox(height: AppTheme.espacoSm),
+                TextField(
+                  controller: _telefone,
+                  enabled: !_salvando,
+                  keyboardType: TextInputType.phone,
+                  decoration: const InputDecoration(labelText: 'Telefone'),
+                ),
+                const SizedBox(height: AppTheme.espacoSm),
+                TextField(
+                  controller: _email,
+                  enabled: !_salvando,
+                  keyboardType: TextInputType.emailAddress,
+                  decoration: const InputDecoration(labelText: 'E-mail'),
+                ),
+                const SizedBox(height: AppTheme.espacoSm),
+                TextField(
+                  controller: _endereco,
+                  enabled: !_salvando,
+                  decoration: const InputDecoration(labelText: 'Endereço'),
+                ),
+                const SizedBox(height: AppTheme.espacoLg),
+                if (_erro != null) Text(_erro!),
+                if (_existente != null)
+                  TextButton(
+                    onPressed: _abrirExistente,
+                    child: const Text('Abrir cadastro existente'),
+                  ),
+                FilledButton(
+                  onPressed: _salvando ? null : _salvar,
+                  child: Text(_salvando ? 'Salvando…' : 'Salvar'),
+                ),
+              ],
             ),
-          FilledButton(
-            onPressed: _salvando ? null : _salvar,
-            child: Text(_salvando ? 'Salvando…' : 'Salvar'),
           ),
-        ],
+        ),
       ),
     ),
   );

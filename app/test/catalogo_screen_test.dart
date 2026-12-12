@@ -65,7 +65,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(repositorio.ultimaFerramentaInativada, 'tool-1');
-    expect(find.textContaining('INATIVA'), findsOneWidget);
+    expect(find.text('Inativa'), findsOneWidget);
     expect(find.text('Ferramenta inativada.'), findsOneWidget);
   });
 

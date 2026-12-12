@@ -6,6 +6,8 @@ import '../../data/repositories/auth_repository.dart'
 import '../../data/repositories/usuario_repository.dart';
 import '../../domain/entities/usuario.dart';
 import '../../domain/enums/perfil_usuario.dart';
+import '../widgets/area_cadastro.dart';
+import '../widgets/cartao_acao.dart';
 
 /// Gestão de usuários e perfis — UC02 (US02).
 ///
@@ -49,31 +51,33 @@ class _UsuariosScreenState extends State<UsuariosScreen> {
         icon: const Icon(Icons.person_add_outlined),
         label: const Text('Novo usuário'),
       ),
-      body: FutureBuilder<List<Usuario>>(
-        future: _usuarios,
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          if (snapshot.hasError) {
-            return _areaDeErro(snapshot.error!);
-          }
-          final usuarios = snapshot.data ?? const <Usuario>[];
-          if (usuarios.isEmpty) {
-            return const Center(child: Text('Nenhum usuário cadastrado.'));
-          }
-          return ListView.builder(
-            padding: const EdgeInsets.fromLTRB(
-              AppTheme.espacoMd,
-              AppTheme.espacoMd,
-              AppTheme.espacoMd,
-              88,
-            ),
-            itemCount: usuarios.length,
-            itemBuilder: (context, indice) =>
-                _cartaoDeUsuario(usuarios[indice]),
-          );
-        },
+      body: AreaCadastro(
+        child: FutureBuilder<List<Usuario>>(
+          future: _usuarios,
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            if (snapshot.hasError) {
+              return _areaDeErro(snapshot.error!);
+            }
+            final usuarios = snapshot.data ?? const <Usuario>[];
+            if (usuarios.isEmpty) {
+              return const Center(child: Text('Nenhum usuário cadastrado.'));
+            }
+            return ListView.builder(
+              padding: const EdgeInsets.fromLTRB(
+                AppTheme.espacoMd,
+                AppTheme.espacoMd,
+                AppTheme.espacoMd,
+                88,
+              ),
+              itemCount: usuarios.length,
+              itemBuilder: (context, indice) =>
+                  _cartaoDeUsuario(usuarios[indice]),
+            );
+          },
+        ),
       ),
     );
   }
@@ -106,33 +110,39 @@ class _UsuariosScreenState extends State<UsuariosScreen> {
     return Card(
       margin: const EdgeInsets.only(bottom: AppTheme.espacoSm),
       child: ListTile(
+        leading: const IconeEmDestaque(icone: Icons.person_outline),
         title: Text(usuario.nome, key: Key('usuario-${usuario.id}')),
-        subtitle: Text('${usuario.email} · ${usuario.perfil.codigo}'),
-        trailing: Row(
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Chip(label: Text(usuario.ativo ? 'Ativo' : 'Inativo')),
-            PopupMenuButton<_AcaoUsuario>(
-              tooltip: 'Ações de ${usuario.nome}',
-              onSelected: (acao) {
-                if (acao == _AcaoUsuario.editar) {
-                  _editarUsuario(usuario);
-                } else {
-                  _inativarUsuario(usuario);
-                }
-              },
-              itemBuilder: (context) => [
-                const PopupMenuItem(
-                  value: _AcaoUsuario.editar,
-                  child: Text('Editar'),
-                ),
-                if (usuario.ativo)
-                  const PopupMenuItem(
-                    value: _AcaoUsuario.inativar,
-                    child: Text('Inativar'),
-                  ),
-              ],
+            Text('${usuario.email} · ${usuario.perfil.codigo}'),
+            const SizedBox(height: AppTheme.espacoXs),
+            EtiquetaSituacao(
+              rotulo: usuario.ativo ? 'Ativo' : 'Inativo',
+              tom: usuario.ativo ? TomSituacao.positivo : TomSituacao.neutro,
             ),
+          ],
+        ),
+        trailing: PopupMenuButton<_AcaoUsuario>(
+          tooltip: 'Ações de ${usuario.nome}',
+          onSelected: (acao) {
+            if (acao == _AcaoUsuario.editar) {
+              _editarUsuario(usuario);
+            } else {
+              _inativarUsuario(usuario);
+            }
+          },
+          itemBuilder: (context) => [
+            const PopupMenuItem(
+              value: _AcaoUsuario.editar,
+              child: Text('Editar'),
+            ),
+            if (usuario.ativo)
+              const PopupMenuItem(
+                value: _AcaoUsuario.inativar,
+                child: Text('Inativar'),
+              ),
           ],
         ),
       ),
@@ -144,10 +154,10 @@ class _UsuariosScreenState extends State<UsuariosScreen> {
   // ---------------------------------------------------------------
 
   Future<void> _criarUsuario() async {
-    final dados = await showDialog<({String nome, String email, PerfilUsuario perfil, String senha})>(
-      context: context,
-      builder: (_) => const _DialogoNovoUsuario(),
-    );
+    final dados =
+        await showDialog<
+          ({String nome, String email, PerfilUsuario perfil, String senha})
+        >(context: context, builder: (_) => const _DialogoNovoUsuario());
     if (dados == null || !mounted) return;
 
     try {
@@ -285,10 +295,9 @@ class _DialogoNovoUsuarioState extends State<_DialogoNovoUsuario> {
                   key: const Key('novo-nome'),
                   controller: _nomeController,
                   decoration: const InputDecoration(labelText: 'Nome'),
-                  validator: (valor) =>
-                      (valor == null || valor.trim().isEmpty)
-                          ? 'Informe o nome.'
-                          : null,
+                  validator: (valor) => (valor == null || valor.trim().isEmpty)
+                      ? 'Informe o nome.'
+                      : null,
                 ),
                 const SizedBox(height: AppTheme.espacoMd),
                 TextFormField(
@@ -456,10 +465,9 @@ class _DialogoEdicaoState extends State<_DialogoEdicao> {
           key: const Key('editar-salvar'),
           onPressed: () {
             if (!(_formKey.currentState?.validate() ?? false)) return;
-            Navigator.of(context).pop((
-              nome: _nomeController.text.trim(),
-              perfil: _perfil,
-            ));
+            Navigator.of(
+              context,
+            ).pop((nome: _nomeController.text.trim(), perfil: _perfil));
           },
           child: const Text('Salvar'),
         ),

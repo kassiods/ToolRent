@@ -5,7 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'core/app_theme.dart';
 import 'data/repositories/auth_repository.dart';
 import 'data/repositories/supabase_auth_repository.dart';
-import 'ui/screens/login_screen.dart';
+import 'ui/screens/boas_vindas_screen.dart';
 
 /// Ponto de entrada do ToolRent.
 ///
@@ -33,8 +33,7 @@ class ToolRentApp extends StatelessWidget {
       title: 'ToolRent',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.claro,
-      darkTheme: AppTheme.escuro,
-      home: LoginScreen(
+      home: BoasVindasScreen(
         authRepository: authRepository ?? SupabaseAuthRepository(),
       ),
     );

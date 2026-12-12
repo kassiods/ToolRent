@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/app_theme.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../../domain/enums/perfil_usuario.dart';
+import '../widgets/cenario_acesso.dart';
 import 'home_administrador_screen.dart';
 import 'home_atendente_screen.dart';
 import 'home_cliente_screen.dart';
@@ -37,7 +38,7 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Future<void> _entrar() async {
-    if (!(_formKey.currentState?.validate() ?? false)) return;
+    if (_carregando || !(_formKey.currentState?.validate() ?? false)) return;
 
     setState(() {
       _carregando = true;
@@ -81,33 +82,51 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
     };
 
-    Navigator.of(context).pushReplacement(
+    Navigator.of(context).pushAndRemoveUntil(
       MaterialPageRoute<void>(builder: (_) => tela),
+      (_) => false,
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('ToolRent')),
-      body: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(AppTheme.espacoLg),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 400),
+    return CenarioAcesso(
+      login: true,
+      acao: ModalRoute.of(context)?.canPop == true
+          ? OutlinedButton(
+              onPressed: () => Navigator.of(context).maybePop(),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppTheme.textoSobreFoto,
+                backgroundColor: AppTheme.oficinaEscura.withValues(alpha: .72),
+                side: const BorderSide(color: AppTheme.laranjaSobreFoto),
+                shape: AppTheme.formatoControle,
+              ),
+              child: const Text('Voltar'),
+            )
+          : null,
+      conteudo: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 467),
+        child: Card(
+          color: AppTheme.papelQuente,
+          child: Padding(
+            padding: const EdgeInsets.all(AppTheme.espacoLg),
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  'Entrar',
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.headlineSmall,
+                Semantics(
+                  header: true,
+                  child: Text(
+                    'Entre no ToolRent',
+                    style: Theme.of(context).textTheme.headlineLarge,
+                  ),
                 ),
                 const SizedBox(height: AppTheme.espacoSm),
                 Text(
                   'Use seu e-mail e senha para acessar o sistema.',
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodyLarge,
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    color: AppTheme.textoSecundario,
+                  ),
                 ),
                 const SizedBox(height: AppTheme.espacoLg),
                 Form(
@@ -138,6 +157,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         decoration: InputDecoration(
                           labelText: 'Senha',
                           suffixIcon: IconButton(
+                            tooltip: _senhaVisivel
+                                ? 'Ocultar senha'
+                                : 'Mostrar senha',
                             icon: Icon(
                               _senhaVisivel
                                   ? Icons.visibility_off_outlined
@@ -169,8 +191,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         _erro!,
                         key: const Key('login-erro'),
                         style: TextStyle(
-                          color:
-                              Theme.of(context).colorScheme.onErrorContainer,
+                          color: Theme.of(context).colorScheme.onErrorContainer,
                         ),
                       ),
                     ),

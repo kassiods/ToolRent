@@ -44,6 +44,8 @@ void main() {
     ) async {
       await abrirTelaDoCliente(tester);
 
+      await tester.ensureVisible(find.text('Catálogo e preços'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Catálogo e preços'));
       await tester.pumpAndSettle();
 
@@ -79,6 +81,8 @@ void main() {
         quantidade: 1,
       );
       await abrirTelaDoCliente(tester, catalogo);
+      await tester.ensureVisible(find.text('Catálogo e preços'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Catálogo e preços'));
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(ChoiceChip, 'Elétricas'));
@@ -105,6 +109,8 @@ void main() {
     ) async {
       await abrirTelaDoCliente(tester);
 
+      await tester.ensureVisible(find.text('Solicitar reserva'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Solicitar reserva'));
       await tester.pumpAndSettle();
 
@@ -118,6 +124,8 @@ void main() {
     ) async {
       await abrirTelaDoCliente(tester);
 
+      await tester.ensureVisible(find.text('Catálogo e preços'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Catálogo e preços'));
       await tester.pumpAndSettle();
 
