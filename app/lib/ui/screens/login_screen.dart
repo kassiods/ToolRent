@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../../core/app_theme.dart';
+import '../../data/demonstracao/dados_demonstracao.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../../domain/enums/perfil_usuario.dart';
 import '../widgets/cenario_acesso.dart';
+import '../widgets/menu_demonstracao.dart';
 import 'home_administrador_screen.dart';
 import 'home_atendente_screen.dart';
 import 'home_cliente_screen.dart';
@@ -92,6 +94,9 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     return CenarioAcesso(
       login: true,
+      menu: demonstracaoHabilitada && !_carregando
+          ? const MenuDemonstracao()
+          : null,
       acao: ModalRoute.of(context)?.canPop == true
           ? OutlinedButton(
               onPressed: () => Navigator.of(context).maybePop(),

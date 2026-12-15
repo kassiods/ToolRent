@@ -69,3 +69,9 @@ chamar a API com o JWT da sessão atual; validação de regras e autorização p
 | `flutter pub get` | ✅ 27 dependências resolvidas |
 | `flutter analyze` | ✅ No issues found |
 | `flutter test` | ✅ 3 testes passaram |
+
+## Demonstração offline temporária
+
+Para verificar as telas Android sem subir a API, use `flutter run --profile --dart-define=TOOLRENT_DEMO=true` ou gere o APK com `flutter build apk --release --dart-define=TOOLRENT_DEMO=true`. O menu de três pontos nas boas-vindas e no login abre Cliente, Atendente ou Administrador com repositórios em memória. As alterações são descartadas ao sair do perfil.
+
+O APK padrão é gerado sem a opção `TOOLRENT_DEMO` e usa a autenticação normal. Para testar a inclusão e a ausência do menu, execute `flutter test test/menu_demonstracao_test.dart` com e sem `--dart-define=TOOLRENT_DEMO=true`.

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../data/demonstracao/dados_demonstracao.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../screens/login_screen.dart';
 
@@ -26,6 +27,10 @@ class _BotaoSairState extends State<BotaoSair> {
 
   Future<void> _sair() async {
     if (_saindo) return;
+    if (widget.authRepository is AuthDemonstracao) {
+      Navigator.of(context).maybePop();
+      return;
+    }
     setState(() => _saindo = true);
 
     await widget.authRepository.sair();

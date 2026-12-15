@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../core/app_theme.dart';
+import '../../data/demonstracao/dados_demonstracao.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../widgets/cenario_acesso.dart';
+import '../widgets/menu_demonstracao.dart';
 import 'login_screen.dart';
 
 class BoasVindasScreen extends StatelessWidget {
@@ -12,8 +14,12 @@ class BoasVindasScreen extends StatelessWidget {
 
   void _abrirLogin(BuildContext context) {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => LoginScreen(authRepository: authRepository),
+      PageRouteBuilder<void>(
+        // As duas telas ocupam a janela inteira com fotografia. Trocar a
+        // página diretamente evita compor dois fundos durante a animação.
+        transitionDuration: Duration.zero,
+        reverseTransitionDuration: Duration.zero,
+        pageBuilder: (_, _, _) => LoginScreen(authRepository: authRepository),
       ),
     );
   }
@@ -24,6 +30,7 @@ class BoasVindasScreen extends StatelessWidget {
     final amplo = largura >= 740;
     final tema = Theme.of(context).textTheme;
     return CenarioAcesso(
+      menu: demonstracaoHabilitada ? const MenuDemonstracao() : null,
       acao: OutlinedButton.icon(
         onPressed: () => _abrirLogin(context),
         style: OutlinedButton.styleFrom(

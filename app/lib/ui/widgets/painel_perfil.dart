@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../../core/app_theme.dart';
+import '../../data/demonstracao/dados_demonstracao.dart';
 import '../../data/repositories/auth_repository.dart';
 import 'botao_sair.dart';
 import 'cartao_acao.dart';
 import 'cenario_acesso.dart';
+import 'foto_oficina.dart';
 
 class PainelPerfil extends StatelessWidget {
   const PainelPerfil({
@@ -60,6 +62,10 @@ class PainelPerfil extends StatelessWidget {
                             color: AppTheme.textoSecundario,
                           ),
                         ),
+                        if (authRepository is AuthDemonstracao) ...[
+                          const SizedBox(height: AppTheme.espacoSm),
+                          const Text('Demonstração offline · dados fictícios'),
+                        ],
                         const SizedBox(height: AppTheme.espacoMd),
                         Semantics(
                           header: true,
@@ -196,13 +202,8 @@ class BannerOficina extends StatelessWidget {
     borderRadius: BorderRadius.circular(17),
     child: Stack(
       children: [
-        Positioned.fill(
-          child: Image.asset(
-            AppTheme.fotoOficina,
-            fit: BoxFit.cover,
-            alignment: Alignment.centerRight,
-            excludeFromSemantics: true,
-          ),
+        const Positioned.fill(
+          child: FotoOficina(alinhamento: Alignment.centerRight),
         ),
         Positioned.fill(
           child: DecoratedBox(

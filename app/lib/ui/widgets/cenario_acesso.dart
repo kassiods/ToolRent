@@ -3,31 +3,37 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../core/app_theme.dart';
+import 'foto_oficina.dart';
 
 class CenarioAcesso extends StatelessWidget {
   const CenarioAcesso({
     super.key,
     required this.conteudo,
     this.acao,
+    this.menu,
     this.login = false,
   });
 
   final Widget conteudo;
   final Widget? acao;
+  final Widget? menu;
   final bool login;
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: LayoutBuilder(
-        builder: (context, limites) {
-          final amplo = limites.maxWidth >= 740;
-          final lateral = amplo ? AppTheme.espacoXl : AppTheme.espacoLg;
-          return Stack(
-            fit: StackFit.expand,
-            children: [
-              _FundoAcesso(login: login, amplo: amplo),
-              SafeArea(
+    return LayoutBuilder(
+      builder: (context, limites) {
+        final amplo = limites.maxWidth >= 740;
+        final lateral = amplo ? AppTheme.espacoXl : AppTheme.espacoLg;
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            RepaintBoundary(
+              child: _FundoAcesso(login: login, amplo: amplo),
+            ),
+            Scaffold(
+              backgroundColor: Colors.transparent,
+              body: SafeArea(
                 child: LayoutBuilder(
                   builder: (context, area) => SingleChildScrollView(
                     padding: EdgeInsets.symmetric(horizontal: lateral),
@@ -45,11 +51,11 @@ class CenarioAcesso extends StatelessWidget {
                               ),
                               child: Row(
                                 children: [
-                                  const MarcaToolRent(sobreFoto: true),
-                                  if (acao case final botao?) ...[
-                                    const Spacer(),
-                                    botao,
-                                  ],
+                                  const Expanded(
+                                    child: MarcaToolRent(sobreFoto: true),
+                                  ),
+                                  if (acao case final botao?) botao,
+                                  if (menu case final opcoes?) opcoes,
                                 ],
                               ),
                             ),
@@ -83,10 +89,10 @@ class CenarioAcesso extends StatelessWidget {
                   ),
                 ),
               ),
-            ],
-          );
-        },
-      ),
+            ),
+          ],
+        );
+      },
     );
   }
 }
@@ -100,67 +106,42 @@ class _FundoAcesso extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const escuro = AppTheme.oficinaEscura;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [escuro, login ? AppTheme.oficinaLaranja : escuro],
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        const ColoredBox(color: escuro),
+        FotoOficina(
+          alinhamento: amplo ? Alignment.centerRight : const Alignment(.5, 0),
         ),
-      ),
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          Positioned.fill(
-            right: login && amplo ? MediaQuery.sizeOf(context).width * .16 : 0,
-            child: ShaderMask(
-              blendMode: BlendMode.dstIn,
-              shaderCallback: (area) =>
-                  (login
-                          ? (amplo
-                                ? const LinearGradient(
-                                    colors: [Colors.white, Colors.transparent],
-                                    stops: [.35, 1],
-                                  )
-                                : const LinearGradient(
-                                    begin: Alignment.topCenter,
-                                    end: Alignment.bottomCenter,
-                                    colors: [Colors.transparent, Colors.white],
-                                    stops: [0, .65],
-                                  ))
-                          : const LinearGradient(
-                              colors: [Colors.white, Colors.white],
-                            ))
-                      .createShader(area),
-              child: Image.asset(
-                AppTheme.fotoOficina,
-                fit: BoxFit.cover,
-                alignment: amplo
-                    ? Alignment.centerRight
-                    : const Alignment(.5, 0),
-                excludeFromSemantics: true,
-              ),
+        DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: amplo ? Alignment.centerLeft : Alignment.topCenter,
+              end: amplo ? Alignment.centerRight : Alignment.bottomCenter,
+              colors: login
+                  ? (amplo
+                        ? [
+                            escuro.withValues(alpha: .28),
+                            escuro.withValues(alpha: .45),
+                            AppTheme.oficinaLaranja,
+                          ]
+                        : [
+                            escuro,
+                            escuro.withValues(alpha: .55),
+                            escuro.withValues(alpha: .28),
+                          ])
+                  : [
+                      escuro,
+                      escuro.withValues(alpha: amplo ? .8 : .85),
+                      escuro.withValues(alpha: .16),
+                    ],
+              stops: login
+                  ? [0, amplo ? .48 : .34, 1]
+                  : [0, amplo ? .35 : .37, .94],
             ),
           ),
-          DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: amplo ? Alignment.centerLeft : Alignment.topCenter,
-                end: amplo ? Alignment.centerRight : Alignment.bottomCenter,
-                colors: login
-                    ? [
-                        escuro.withValues(alpha: .30),
-                        escuro.withValues(alpha: .1),
-                      ]
-                    : [
-                        escuro,
-                        escuro.withValues(alpha: amplo ? .8 : .85),
-                        escuro.withValues(alpha: .16),
-                      ],
-                stops: login ? null : [0, amplo ? .35 : .37, .94],
-              ),
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
@@ -193,20 +174,22 @@ class MarcaToolRent extends StatelessWidget {
           ),
         ),
         const SizedBox(width: AppTheme.espacoSm),
-        Text.rich(
-          TextSpan(
-            text: 'Tool',
-            children: [
-              TextSpan(
-                text: 'Rent',
-                style: TextStyle(color: destaque),
-              ),
-            ],
-          ),
-          style: Theme.of(context).textTheme.titleLarge?.copyWith(
-            color: sobreFoto ? AppTheme.textoSobreFoto : AppTheme.texto,
-            letterSpacing: -0.9,
-            fontWeight: FontWeight.w800,
+        Flexible(
+          child: Text.rich(
+            TextSpan(
+              text: 'Tool',
+              children: [
+                TextSpan(
+                  text: 'Rent',
+                  style: TextStyle(color: destaque),
+                ),
+              ],
+            ),
+            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+              color: sobreFoto ? AppTheme.textoSobreFoto : AppTheme.texto,
+              letterSpacing: -0.9,
+              fontWeight: FontWeight.w800,
+            ),
           ),
         ),
       ],
