@@ -25,6 +25,9 @@
 ### Vou implementar uma história
 → [Backlog](backlog.md) → o caso de uso correspondente em [Casos de uso](casos-de-uso.md) → as regras em [Regras de negócio](regras-de-negocio.md) → [Definition of Done](agil/definition-of-done.md)
 
+### Vou desenhar ou implementar uma tela
+→ [Guia de design](../design.md) · [Protótipo HTML da Sprint 5](prototipos/sprint-5/index.html)
+
 ### Vou revisar um Pull Request
 → [Definition of Done](agil/definition-of-done.md) · [Matriz de rastreabilidade](agil/rastreabilidade.md)
 

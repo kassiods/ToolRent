@@ -8,11 +8,13 @@ class CartaoAcao extends StatelessWidget {
     required this.rotulo,
     required this.icone,
     required this.aoTocar,
+    this.descricao,
   });
 
   final String rotulo;
   final IconData icone;
   final VoidCallback aoTocar;
+  final String? descricao;
 
   @override
   Widget build(BuildContext context) {
@@ -21,19 +23,27 @@ class CartaoAcao extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppTheme.raioBorda),
         onTap: aoTocar,
         child: Padding(
-          padding: const EdgeInsets.all(AppTheme.espacoLg),
+          padding: const EdgeInsets.all(AppTheme.espacoMd),
           child: Row(
             children: [
-              Icon(
-                icone,
-                size: 32,
-                color: Theme.of(context).colorScheme.primary,
-              ),
+              IconeEmDestaque(icone: icone),
               const SizedBox(width: AppTheme.espacoMd),
               Expanded(
-                child: Text(
-                  rotulo,
-                  style: Theme.of(context).textTheme.titleMedium,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      rotulo,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    if (descricao case final texto?)
+                      Text(
+                        texto,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: AppTheme.textoSecundario,
+                        ),
+                      ),
+                  ],
                 ),
               ),
               Icon(
@@ -46,4 +56,23 @@ class CartaoAcao extends StatelessWidget {
       ),
     );
   }
+}
+
+class IconeEmDestaque extends StatelessWidget {
+  const IconeEmDestaque({super.key, required this.icone});
+
+  final IconData icone;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: const BoxDecoration(
+      color: AppTheme.laranjaSuave,
+      borderRadius: BorderRadius.all(Radius.circular(10)),
+    ),
+    child: SizedBox(
+      width: 40,
+      height: 40,
+      child: Icon(icone, size: 21, color: AppTheme.laranjaPrincipal),
+    ),
+  );
 }

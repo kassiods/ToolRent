@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../core/app_theme.dart';
+import '../widgets/area_cadastro.dart';
+import '../widgets/cartao_acao.dart';
 import '../../data/repositories/catalogo_repository.dart';
 import '../../data/repositories/disponibilidade_repository.dart';
 import '../../domain/entities/disponibilidade.dart';
@@ -120,37 +122,92 @@ class _DisponibilidadeScreenState extends State<DisponibilidadeScreen> {
       appBar: AppBar(title: const Text('Consultar disponibilidade')),
       body: _carregando
           ? const Center(child: CircularProgressIndicator())
-          : SingleChildScrollView(
-              padding: const EdgeInsets.all(AppTheme.espacoLg),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _escolhaDaFerramenta(context),
-                  const SizedBox(height: AppTheme.espacoMd),
-                  _escolhaDoPeriodo(context),
-                  const SizedBox(height: AppTheme.espacoLg),
-                  FilledButton.icon(
-                    onPressed: _consultando ? null : _consultar,
-                    icon: const Icon(Icons.search),
-                    label: Text(_consultando ? 'Consultando…' : 'Consultar'),
-                  ),
-                  if (_erro != null) ...[
-                    const SizedBox(height: AppTheme.espacoLg),
-                    Text(
-                      _erro!,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.error,
+          : AreaCadastro(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(AppTheme.espacoLg),
+                child: LayoutBuilder(
+                  builder: (context, area) {
+                    final formulario = Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(AppTheme.espacoMd),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Text(
+                              'Ferramenta e período',
+                              style: Theme.of(context).textTheme.titleLarge,
+                            ),
+                            const SizedBox(height: AppTheme.espacoMd),
+                            _escolhaDaFerramenta(context),
+                            const SizedBox(height: AppTheme.espacoMd),
+                            _escolhaDoPeriodo(context),
+                            const SizedBox(height: AppTheme.espacoLg),
+                            FilledButton.icon(
+                              onPressed: _consultando ? null : _consultar,
+                              icon: const Icon(Icons.search),
+                              label: Text(
+                                _consultando ? 'Consultando…' : 'Consultar',
+                              ),
+                            ),
+                            if (_erro != null) ...[
+                              const SizedBox(height: AppTheme.espacoLg),
+                              Text(
+                                _erro!,
+                                style: TextStyle(
+                                  color: Theme.of(context).colorScheme.error,
+                                ),
+                              ),
+                            ],
+                            if (_resultado != null) ...[
+                              const SizedBox(height: AppTheme.espacoLg),
+                              _CartaoResultado(
+                                ferramenta: _ferramentaSelecionada,
+                                resultado: _resultado!,
+                              ),
+                            ],
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
-                  if (_resultado != null) ...[
-                    const SizedBox(height: AppTheme.espacoLg),
-                    _CartaoResultado(
-                      ferramenta: _ferramentaSelecionada,
-                      resultado: _resultado!,
-                    ),
-                  ],
-                ],
+                    );
+                    final orientacao = Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(AppTheme.espacoMd),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Como interpretar',
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
+                            const SizedBox(height: AppTheme.espacoSm),
+                            const Text(
+                              'A consulta mostra as unidades livres no período. '
+                              'Locações, reservas aprovadas e manutenções podem bloquear unidades.',
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                    if (area.maxWidth < 680) {
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          formulario,
+                          const SizedBox(height: AppTheme.espacoMd),
+                          orientacao,
+                        ],
+                      );
+                    }
+                    return Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(flex: 3, child: formulario),
+                        const SizedBox(width: AppTheme.espacoMd),
+                        Expanded(flex: 2, child: orientacao),
+                      ],
+                    );
+                  },
+                ),
               ),
             ),
     );
@@ -166,6 +223,7 @@ class _DisponibilidadeScreenState extends State<DisponibilidadeScreen> {
   Widget _escolhaDaFerramenta(BuildContext context) {
     return DropdownButtonFormField<String>(
       initialValue: _ferramentaId,
+      isExpanded: true,
       decoration: const InputDecoration(labelText: 'Ferramenta'),
       items: [
         for (final ferramenta in _ferramentas)
@@ -209,12 +267,20 @@ class _CartaoResultado extends StatelessWidget {
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
     final nome = ferramenta == null ? '' : ' de ${ferramenta!.nome}';
+    final livre = resultado.quantidadeDisponivel > 0;
     return Card(
+      color: livre ? AppTheme.fundoSucesso : AppTheme.fundoAtencao,
       child: Padding(
         padding: const EdgeInsets.all(AppTheme.espacoLg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            IconeEmDestaque(
+              icone: livre
+                  ? Icons.check_circle_outline
+                  : Icons.event_busy_outlined,
+            ),
+            const SizedBox(height: AppTheme.espacoSm),
             Text(
               '${resultado.quantidadeDisponivel} de '
               '${resultado.quantidadeTotal} unidades disponíveis$nome',
@@ -225,7 +291,7 @@ class _CartaoResultado extends StatelessWidget {
               Text(
                 resultado.motivo!,
                 style: tema.textTheme.bodyMedium?.copyWith(
-                  color: tema.colorScheme.error,
+                  color: livre ? AppTheme.verdeSucesso : AppTheme.textoAtencao,
                 ),
               ),
             ],

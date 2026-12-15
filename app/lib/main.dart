@@ -5,20 +5,29 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'core/app_theme.dart';
 import 'data/repositories/auth_repository.dart';
 import 'data/repositories/supabase_auth_repository.dart';
-import 'ui/screens/login_screen.dart';
+import 'ui/screens/boas_vindas_screen.dart';
 
 /// Ponto de entrada do ToolRent.
 ///
-/// Carrega o `.env` (URLs da API e do Supabase) e inicializa o Supabase
-/// Auth — quem emite o JWT da US01. A senha vive só no Supabase (RN10).
-Future<void> main() async {
+/// Mostra o app imediatamente e configura o Supabase no primeiro login real.
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  Future<void>? inicializacao;
+  runApp(
+    ToolRentApp(
+      authRepository: SupabaseAuthRepository(
+        inicializar: () => inicializacao ??= _configurarSupabase(),
+      ),
+    ),
+  );
+}
+
+Future<void> _configurarSupabase() async {
   await dotenv.load();
   await Supabase.initialize(
     url: dotenv.env['SUPABASE_URL'] ?? '',
     publishableKey: dotenv.env['SUPABASE_ANON_KEY'] ?? '',
   );
-  runApp(const ToolRentApp());
 }
 
 class ToolRentApp extends StatelessWidget {
@@ -33,8 +42,7 @@ class ToolRentApp extends StatelessWidget {
       title: 'ToolRent',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.claro,
-      darkTheme: AppTheme.escuro,
-      home: LoginScreen(
+      home: BoasVindasScreen(
         authRepository: authRepository ?? SupabaseAuthRepository(),
       ),
     );

@@ -15,6 +15,10 @@ import 'auth_repository.dart';
 /// quem valida credencial é o Supabase. O app só envia o JWT recebido para
 /// `GET /api/usuarios/me`, que decide o acesso pelo perfil (RN09).
 class SupabaseAuthRepository implements AuthRepository {
+  SupabaseAuthRepository({this.inicializar});
+
+  final Future<void> Function()? inicializar;
+
   @override
   Future<SessaoUsuario> entrar(String email, String senha) async {
     final session = await _autenticarNoSupabase(email, senha);
@@ -37,6 +41,7 @@ class SupabaseAuthRepository implements AuthRepository {
 
   Future<Session> _autenticarNoSupabase(String email, String senha) async {
     try {
+      await inicializar?.call();
       final resposta = await Supabase.instance.client.auth.signInWithPassword(
         email: email,
         password: senha,
@@ -99,9 +104,7 @@ class SupabaseAuthRepository implements AuthRepository {
           return _lerSessao(resposta.body);
         case 401:
           if (kDebugMode) {
-            debugPrint(
-              'API ToolRent rejeitou o token (401): ${resposta.body}',
-            );
+            debugPrint('API ToolRent rejeitou o token (401): ${resposta.body}');
           }
           // Token rejeitado pela API — falha genérica, sem diagnosticar.
           throw const CredencialInvalidaException();

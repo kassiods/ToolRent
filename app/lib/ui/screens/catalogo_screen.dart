@@ -4,6 +4,9 @@ import '../../core/app_theme.dart';
 import '../../data/repositories/catalogo_repository.dart';
 import '../../domain/entities/categoria.dart';
 import '../../domain/entities/ferramenta.dart';
+import '../../domain/enums/situacao_ferramenta.dart';
+import '../widgets/area_cadastro.dart';
+import '../widgets/cartao_acao.dart';
 
 class CatalogoScreen extends StatefulWidget {
   const CatalogoScreen({super.key, required this.repositorio});
@@ -65,7 +68,11 @@ class _CatalogoScreenState extends State<CatalogoScreen> {
             icon: const Icon(Icons.add),
             label: const Text('Novo cadastro'),
           ),
-          body: TabBarView(children: [_listaFerramentas(), _listaCategorias()]),
+          body: AreaCadastro(
+            child: TabBarView(
+              children: [_listaFerramentas(), _listaCategorias()],
+            ),
+          ),
         ),
       ),
     );
@@ -150,17 +157,33 @@ class _CatalogoScreenState extends State<CatalogoScreen> {
   }
 
   Widget _cartaoFerramenta(BuildContext context, Ferramenta ferramenta) {
-    final situacao = ferramenta.ativo ? ferramenta.situacao.codigo : 'INATIVA';
+    final situacao = ferramenta.ativo
+        ? ferramenta.situacao
+        : SituacaoFerramenta.inativa;
+    final (rotulo, tom) = switch (situacao) {
+      SituacaoFerramenta.inativa => ('Inativa', TomSituacao.neutro),
+      SituacaoFerramenta.emManutencao => ('Em manutenção', TomSituacao.atencao),
+      SituacaoFerramenta.disponivel => ('Disponível', TomSituacao.positivo),
+    };
     return Card(
       margin: const EdgeInsets.only(bottom: AppTheme.espacoSm),
       child: ListTile(
+        leading: const IconeEmDestaque(icone: Icons.handyman_outlined),
         title: Text(
           '${ferramenta.nome} · ${ferramenta.codigo}',
           key: Key('ferramenta-${ferramenta.id}'),
         ),
-        subtitle: Text(
-          '${ferramenta.categoria.nome} · R\$ ${_tarifaFormatada(ferramenta.tarifaDiaria)} '
-          'por dia · ${ferramenta.quantidade} un. · $situacao',
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              '${ferramenta.categoria.nome} · R\$ ${_tarifaFormatada(ferramenta.tarifaDiaria)} '
+              'por dia · ${ferramenta.quantidade} un.',
+            ),
+            const SizedBox(height: AppTheme.espacoXs),
+            EtiquetaSituacao(rotulo: rotulo, tom: tom),
+          ],
         ),
         trailing: PopupMenuButton<_AcaoCatalogo>(
           tooltip: 'Ações de ${ferramenta.nome}',
@@ -191,6 +214,7 @@ class _CatalogoScreenState extends State<CatalogoScreen> {
     return Card(
       margin: const EdgeInsets.only(bottom: AppTheme.espacoSm),
       child: ListTile(
+        leading: const IconeEmDestaque(icone: Icons.category_outlined),
         title: Text(categoria.nome, key: Key('categoria-${categoria.id}')),
         subtitle: categoria.descricao == null || categoria.descricao!.isEmpty
             ? null
