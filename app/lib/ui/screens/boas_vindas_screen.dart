@@ -14,12 +14,8 @@ class BoasVindasScreen extends StatelessWidget {
 
   void _abrirLogin(BuildContext context) {
     Navigator.of(context).push(
-      PageRouteBuilder<void>(
-        // As duas telas ocupam a janela inteira com fotografia. Trocar a
-        // página diretamente evita compor dois fundos durante a animação.
-        transitionDuration: Duration.zero,
-        reverseTransitionDuration: Duration.zero,
-        pageBuilder: (_, _, _) => LoginScreen(authRepository: authRepository),
+      MaterialPageRoute<void>(
+        builder: (_) => LoginScreen(authRepository: authRepository),
       ),
     );
   }

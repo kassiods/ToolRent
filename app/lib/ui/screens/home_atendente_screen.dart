@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../data/repositories/auth_repository.dart';
 import '../../data/repositories/catalogo_repository.dart';
+import '../../data/repositories/cliente_http_atendimento.dart';
 import '../../data/repositories/cliente_repository.dart';
 import '../../data/repositories/disponibilidade_repository.dart';
 import '../widgets/cartao_acao.dart';
@@ -11,7 +12,7 @@ import 'clientes_screen.dart';
 import 'disponibilidade_screen.dart';
 import 'em_construcao_screen.dart';
 
-class HomeAtendenteScreen extends StatelessWidget {
+class HomeAtendenteScreen extends StatefulWidget {
   const HomeAtendenteScreen({
     super.key,
     required this.authRepository,
@@ -24,6 +25,24 @@ class HomeAtendenteScreen extends StatelessWidget {
   final CatalogoRepository? catalogoRepository;
   final ClienteRepository? clienteRepository;
   final DisponibilidadeRepository? disponibilidadeRepository;
+
+  @override
+  State<HomeAtendenteScreen> createState() => _HomeAtendenteScreenState();
+}
+
+class _HomeAtendenteScreenState extends State<HomeAtendenteScreen> {
+  ClienteHttpAtendimento? _clienteHttp;
+  ClienteHttpAtendimento get _transporte =>
+      _clienteHttp ??= ClienteHttpAtendimento();
+
+  CatalogoRepository get _catalogo =>
+      widget.catalogoRepository ?? ApiCatalogoRepository(cliente: _transporte);
+
+  @override
+  void dispose() {
+    _clienteHttp?.close();
+    super.dispose();
+  }
 
   CartaoAcao _acao(
     BuildContext context, {
@@ -51,7 +70,7 @@ class HomeAtendenteScreen extends StatelessWidget {
     perfil: 'Atendente',
     titulo: 'Painel do atendente',
     descricao: 'Acompanhe o balcão e acesse os cadastros da locadora.',
-    authRepository: authRepository,
+    authRepository: widget.authRepository,
     banner: BannerOficina(
       titulo: 'Operação da locadora',
       descricao:
@@ -62,8 +81,9 @@ class HomeAtendenteScreen extends StatelessWidget {
         MaterialPageRoute<void>(
           builder: (_) => DisponibilidadeScreen(
             repositorio:
-                disponibilidadeRepository ?? ApiDisponibilidadeRepository(),
-            catalogo: catalogoRepository ?? ApiCatalogoRepository(),
+                widget.disponibilidadeRepository ??
+                ApiDisponibilidadeRepository(cliente: _transporte),
+            catalogo: _catalogo,
           ),
         ),
       ),
@@ -78,9 +98,7 @@ class HomeAtendenteScreen extends StatelessWidget {
             icone: Icons.handyman_outlined,
             aoTocar: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
-                builder: (_) => CatalogoScreen(
-                  repositorio: catalogoRepository ?? ApiCatalogoRepository(),
-                ),
+                builder: (_) => CatalogoScreen(repositorio: _catalogo),
               ),
             ),
           ),
@@ -91,7 +109,9 @@ class HomeAtendenteScreen extends StatelessWidget {
             aoTocar: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => ClientesScreen(
-                  repositorio: clienteRepository ?? ApiClienteRepository(),
+                  repositorio:
+                      widget.clienteRepository ??
+                      ApiClienteRepository(cliente: _transporte),
                 ),
               ),
             ),

@@ -32,12 +32,16 @@ class _CatalogoScreenState extends State<CatalogoScreen> {
     _ferramentas = widget.repositorio.listarFerramentas();
   }
 
-  void _recarregar() {
-    final categorias = widget.repositorio.listarCategorias();
-    final ferramentas = widget.repositorio.listarFerramentas();
+  void _recarregar({bool categorias = true, bool ferramentas = true}) {
+    final novasCategorias = categorias
+        ? widget.repositorio.listarCategorias()
+        : _categorias;
+    final novasFerramentas = ferramentas
+        ? widget.repositorio.listarFerramentas()
+        : _ferramentas;
     setState(() {
-      _categorias = categorias;
-      _ferramentas = ferramentas;
+      _categorias = novasCategorias;
+      _ferramentas = novasFerramentas;
     });
   }
 
@@ -252,6 +256,8 @@ class _CatalogoScreenState extends State<CatalogoScreen> {
         descricao: dados.descricao,
       ),
       'Categoria cadastrada.',
+      categorias: true,
+      ferramentas: false,
     );
   }
 
@@ -268,6 +274,7 @@ class _CatalogoScreenState extends State<CatalogoScreen> {
         descricao: dados.descricao,
       ),
       'Categoria atualizada.',
+      categorias: true,
     );
   }
 
@@ -310,6 +317,8 @@ class _CatalogoScreenState extends State<CatalogoScreen> {
     await _executar(
       () => widget.repositorio.excluirCategoria(categoria.id),
       'Categoria excluída.',
+      categorias: true,
+      ferramentas: false,
     );
   }
 
@@ -437,13 +446,15 @@ class _CatalogoScreenState extends State<CatalogoScreen> {
 
   Future<void> _executar<T>(
     Future<T> Function() operacao,
-    String sucesso,
-  ) async {
+    String sucesso, {
+    bool categorias = false,
+    bool ferramentas = true,
+  }) async {
     try {
       await operacao();
       if (!mounted) return;
       _notificar(sucesso);
-      _recarregar();
+      _recarregar(categorias: categorias, ferramentas: ferramentas);
     } on CatalogoException catch (erro) {
       if (!mounted) return;
       _notificar(_mensagem(erro));

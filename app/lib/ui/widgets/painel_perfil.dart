@@ -174,7 +174,13 @@ class _GradeAcoes extends StatelessWidget {
         spacing: espaco,
         runSpacing: AppTheme.espacoSm,
         children: [
-          for (final acao in acoes) SizedBox(width: largura, child: acao),
+          // O efeito do toque segue animado enquanto a nova página desliza.
+          // Repinte apenas o cartão tocado, sem repintar o restante do painel.
+          for (final acao in acoes)
+            SizedBox(
+              width: largura,
+              child: RepaintBoundary(child: acao),
+            ),
         ],
       );
     },
@@ -243,11 +249,13 @@ class BannerOficina extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: AppTheme.espacoMd),
-                FilledButton.icon(
-                  onPressed: aoTocar,
-                  style: AppTheme.botaoSobreFoto,
-                  icon: Icon(icone, size: 18),
-                  label: Text(rotulo),
+                RepaintBoundary(
+                  child: FilledButton.icon(
+                    onPressed: aoTocar,
+                    style: AppTheme.botaoSobreFoto,
+                    icon: Icon(icone, size: 18),
+                    label: Text(rotulo),
+                  ),
                 ),
               ],
             ),

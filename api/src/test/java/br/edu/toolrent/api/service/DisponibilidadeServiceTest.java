@@ -86,14 +86,15 @@ class DisponibilidadeServiceTest {
     }
 
     private void locacao(EstadoLocacao estado, String inicio, String fim, int quantidade) {
-        given(disponibilidadeRepository.ocupacoesDeLocacao(FERRAMENTA_ID))
+        given(disponibilidadeRepository.ocupacoesDeLocacao(FERRAMENTA_ID, INICIO, FIM,
+                EstadoLocacao.APROVADA, EstadoLocacao.EM_ANDAMENTO))
                 .willReturn(List.of(new OcupacaoDeLocacao(estado,
                         OffsetDateTime.parse(inicio), OffsetDateTime.parse(fim),
                         quantidade)));
     }
 
     private void reserva(EstadoReserva estado, String inicio, String fim, int quantidade) {
-        given(disponibilidadeRepository.ocupacoesDeReserva(FERRAMENTA_ID))
+        given(disponibilidadeRepository.ocupacoesDeReserva(FERRAMENTA_ID, INICIO, FIM, EstadoReserva.APROVADA))
                 .willReturn(List.of(new OcupacaoDeReserva(estado,
                         OffsetDateTime.parse(inicio), OffsetDateTime.parse(fim),
                         quantidade)));
@@ -185,7 +186,7 @@ class DisponibilidadeServiceTest {
     @DisplayName("reserva RECUSADA ou CANCELADA não reduz a disponibilidade")
     void reservaRecusadaOuCanceladaNaoBloqueia() {
         ferramentaDisponivel(2);
-        given(disponibilidadeRepository.ocupacoesDeReserva(FERRAMENTA_ID))
+        given(disponibilidadeRepository.ocupacoesDeReserva(FERRAMENTA_ID, INICIO, FIM, EstadoReserva.APROVADA))
                 .willReturn(List.of(
                         new OcupacaoDeReserva(EstadoReserva.RECUSADA,
                                 INICIO, FIM, 1),
@@ -199,7 +200,8 @@ class DisponibilidadeServiceTest {
     @DisplayName("locação DEVOLVIDA ou CANCELADA não reduz a disponibilidade")
     void locacaoEncerradaNaoBloqueia() {
         ferramentaDisponivel(2);
-        given(disponibilidadeRepository.ocupacoesDeLocacao(FERRAMENTA_ID))
+        given(disponibilidadeRepository.ocupacoesDeLocacao(FERRAMENTA_ID, INICIO, FIM,
+                EstadoLocacao.APROVADA, EstadoLocacao.EM_ANDAMENTO))
                 .willReturn(List.of(
                         new OcupacaoDeLocacao(EstadoLocacao.DEVOLVIDA,
                                 INICIO, FIM, 1),
@@ -227,7 +229,7 @@ class DisponibilidadeServiceTest {
     @DisplayName("manutenção aberta no período torna a ferramenta indisponível")
     void manutencaoAbertaBloqueia() {
         ferramentaDisponivel(2);
-        given(disponibilidadeRepository.ocupacoesDeManutencao(FERRAMENTA_ID))
+        given(disponibilidadeRepository.ocupacoesDeManutencao(FERRAMENTA_ID, INICIO, FIM, EstadoManutencao.ABERTA))
                 .willReturn(List.of(new OcupacaoDeManutencao(
                         EstadoManutencao.ABERTA,
                         OffsetDateTime.parse("2026-12-01T00:00:00Z"), null)));
@@ -242,7 +244,7 @@ class DisponibilidadeServiceTest {
     @DisplayName("manutenção concluída antes do período não bloqueia")
     void manutencaoConcluidaNaoBloqueia() {
         ferramentaDisponivel(2);
-        given(disponibilidadeRepository.ocupacoesDeManutencao(FERRAMENTA_ID))
+        given(disponibilidadeRepository.ocupacoesDeManutencao(FERRAMENTA_ID, INICIO, FIM, EstadoManutencao.ABERTA))
                 .willReturn(List.of(new OcupacaoDeManutencao(
                         EstadoManutencao.CONCLUIDA,
                         OffsetDateTime.parse("2026-11-01T00:00:00Z"),
