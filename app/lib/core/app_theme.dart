@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'transicao_android.dart';
+
 /// Identidade visual da Sprint 5. Consulte design.md para usos e contrastes.
 class AppTheme {
   AppTheme._();
@@ -73,6 +75,12 @@ class AppTheme {
     );
 
     return base.copyWith(
+      pageTransitionsTheme: PageTransitionsTheme(
+        builders: {
+          ...base.pageTransitionsTheme.builders,
+          TargetPlatform.android: const TransicaoAndroid(),
+        },
+      ),
       scaffoldBackgroundColor: fundoClaro,
       textTheme: tipos.copyWith(
         headlineLarge: tipos.headlineLarge?.copyWith(
