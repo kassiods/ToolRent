@@ -125,7 +125,9 @@ public class DisponibilidadeService {
     private int unidadesEmLocacao(UUID ferramentaId, OffsetDateTime inicio,
                                   OffsetDateTime fim) {
         List<OcupacaoDeLocacao> locacoes =
-                disponibilidadeRepository.ocupacoesDeLocacao(ferramentaId);
+                disponibilidadeRepository.ocupacoesDeLocacao(
+                        ferramentaId, inicio, fim, EstadoLocacao.APROVADA,
+                        EstadoLocacao.EM_ANDAMENTO);
         return locacoes.stream()
                 .filter(ocupacao -> ocupacao.estado() == EstadoLocacao.APROVADA
                         || ocupacao.estado() == EstadoLocacao.EM_ANDAMENTO)
@@ -142,7 +144,8 @@ public class DisponibilidadeService {
     private int unidadesEmReserva(UUID ferramentaId, OffsetDateTime inicio,
                                   OffsetDateTime fim) {
         List<OcupacaoDeReserva> reservas =
-                disponibilidadeRepository.ocupacoesDeReserva(ferramentaId);
+                disponibilidadeRepository.ocupacoesDeReserva(
+                        ferramentaId, inicio, fim, EstadoReserva.APROVADA);
         return reservas.stream()
                 .filter(ocupacao -> ocupacao.estado() == EstadoReserva.APROVADA)
                 .filter(ocupacao -> sobrepoe(ocupacao.inicio(), ocupacao.fim(),
@@ -155,7 +158,8 @@ public class DisponibilidadeService {
                                                  OffsetDateTime inicio,
                                                  OffsetDateTime fim) {
         List<OcupacaoDeManutencao> manutencoes =
-                disponibilidadeRepository.ocupacoesDeManutencao(ferramentaId);
+                disponibilidadeRepository.ocupacoesDeManutencao(
+                        ferramentaId, inicio, fim, EstadoManutencao.ABERTA);
         return manutencoes.stream()
                 .filter(ocupacao -> ocupacao.estado() == EstadoManutencao.ABERTA)
                 .anyMatch(ocupacao -> sobrepoe(ocupacao.inicio(), ocupacao.fim(),
